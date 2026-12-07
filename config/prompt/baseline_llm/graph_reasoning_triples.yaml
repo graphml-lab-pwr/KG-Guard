@@ -1,0 +1,36 @@
+name: graph_reasoning_triples
+system_prompt: null
+
+human_prompt: |
+  Question:
+  ```
+  {question}
+  ```
+  Answers:
+  ```
+  {answers}
+  ```
+
+  Graph:
+  ```
+  {graph}
+  ```
+
+  Reasoning for the answers (summary of the reasoning for the answer):
+  ```
+  {reasoning}
+  ```
+
+  Supporting triples from the knowledge graph (list of triples that were used to answer the question):
+  ```
+  {triples}
+  ```
+
+  The reasoning and triples above were produced alongside the answers. Given the graph and this reasoning context, are the answers correct for the given question?
+
+  Answer in the following structured format:
+  ```
+  {output_schema}
+  ```
+
+examples: null

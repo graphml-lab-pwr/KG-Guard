@@ -1,0 +1,206 @@
+[
+  {
+    "method": "Llama-4-Scout-17B-16E-Instruct / graph",
+    "dataset": "WQSP",
+    "f1": 0.36658031088082904,
+    "precision": 0.6666666666666666,
+    "recall": 0.25279142474318894,
+    "accuracy": 0.5710526315789474,
+    "auprc": 0.53541358140774
+  },
+  {
+    "method": "Llama-4-Scout-17B-16E-Instruct / graph_reasoning",
+    "dataset": "WQSP",
+    "f1": 0.364551863041289,
+    "precision": 0.7337837837837838,
+    "recall": 0.24251898168825367,
+    "accuracy": 0.5848684210526316,
+    "auprc": 0.5498863205840004
+  },
+  {
+    "method": "Llama-4-Scout-17B-16E-Instruct / graph_reasoning_triples",
+    "dataset": "WQSP",
+    "f1": 0.41034139874047065,
+    "precision": 0.7956298200514139,
+    "recall": 0.276462706565431,
+    "accuracy": 0.6098684210526316,
+    "auprc": 0.5752251313703175
+  },
+  {
+    "method": "gpt-5-mini / graph_reasoning_triples",
+    "dataset": "WQSP",
+    "f1": 0.5915985997666278,
+    "precision": 0.8528174936921783,
+    "recall": 0.452880750334971,
+    "accuracy": 0.6929824561403509,
+    "auprc": 0.654864977319296
+  },
+  {
+    "method": "gpt-5-mini / graph",
+    "dataset": "WQSP",
+    "f1": 0.5594951923076923,
+    "precision": 0.8549127640036731,
+    "recall": 0.41581062974542204,
+    "accuracy": 0.6785087719298246,
+    "auprc": 0.6423239200409245
+  },
+  {
+    "method": "most_frequent_class",
+    "dataset": "WQSP",
+    "f1": 0.6586262685689072,
+    "precision": 0.49100877192982456,
+    "recall": 1.0,
+    "accuracy": 0.49100877192982456,
+    "auprc": 0.49100877192982456
+  },
+  {
+    "method": "random",
+    "dataset": "WQSP",
+    "f1": 0.49628384580119006,
+    "precision": 0.49372242655383514,
+    "recall": 0.49888343010272446,
+    "accuracy": 0.5027777777777778,
+    "auprc": 0.49245438973833267,
+    "f1_std": 0.00972217978797587,
+    "precision_std": 0.009115715188823762,
+    "recall_std": 0.01059428130097199,
+    "accuracy_std": 0.009042489256226707,
+    "auprc_std": 0.0045259417158857165
+  },
+  {
+    "method": "Llama-4-Scout-17B-16E-Instruct / graph",
+    "dataset": "CWQ",
+    "f1": 0.6021684737281068,
+    "precision": 0.916243654822335,
+    "recall": 0.4484472049689441,
+    "accuracy": 0.5749610158164402,
+    "auprc": 0.8065206775169071
+  },
+  {
+    "method": "Llama-4-Scout-17B-16E-Instruct / graph_reasoning",
+    "dataset": "CWQ",
+    "f1": 0.612518316935315,
+    "precision": 0.9396274887604368,
+    "recall": 0.4543478260869565,
+    "accuracy": 0.5876587213187793,
+    "auprc": 0.8183189097903719
+  },
+  {
+    "method": "Llama-4-Scout-17B-16E-Instruct / graph_reasoning_triples",
+    "dataset": "CWQ",
+    "f1": 0.6122534620226605,
+    "precision": 0.94372574385511,
+    "recall": 0.4531055900621118,
+    "accuracy": 0.588327021608376,
+    "auprc": 0.8198996800195919
+  },
+  {
+    "method": "gpt-5-mini / graph_reasoning_triples",
+    "dataset": "CWQ",
+    "f1": 0.842374616171955,
+    "precision": 0.9345193035579107,
+    "recall": 0.7667701863354037,
+    "accuracy": 0.794163510804188,
+    "auprc": 0.8838593796855279
+  },
+  {
+    "method": "gpt-5-mini / graph",
+    "dataset": "CWQ",
+    "f1": 0.825925925925926,
+    "precision": 0.9018382352941177,
+    "recall": 0.7618012422360249,
+    "accuracy": 0.7696591668523056,
+    "auprc": 0.8578835953165832
+  },
+  {
+    "method": "most_frequent_class",
+    "dataset": "CWQ",
+    "f1": 0.835387209754832,
+    "precision": 0.7173089775005569,
+    "recall": 1.0,
+    "accuracy": 0.7173089775005569,
+    "auprc": 0.7173089775005569
+  },
+  {
+    "method": "random",
+    "dataset": "CWQ",
+    "f1": 0.5831387511898268,
+    "precision": 0.7137111046623281,
+    "recall": 0.49296066252587994,
+    "accuracy": 0.4944679587138932,
+    "auprc": 0.7155506410304276,
+    "f1_std": 0.004524896496290748,
+    "precision_std": 0.003057916215037355,
+    "recall_std": 0.005009753056961852,
+    "accuracy_std": 0.0042669511839485245,
+    "auprc_std": 0.001483015651281237
+  },
+  {
+    "method": "Llama-4-Scout-17B-16E-Instruct / graph",
+    "dataset": "PUGG",
+    "f1": 0.688,
+    "precision": 0.9347826086956522,
+    "recall": 0.5443037974683544,
+    "accuracy": 0.6465256797583081,
+    "auprc": 0.8350897116358262
+  },
+  {
+    "method": "Llama-4-Scout-17B-16E-Instruct / graph_reasoning",
+    "dataset": "PUGG",
+    "f1": 0.6134405514072372,
+    "precision": 0.960431654676259,
+    "recall": 0.4506329113924051,
+    "accuracy": 0.5933534743202417,
+    "auprc": 0.8261555870604294
+  },
+  {
+    "method": "Llama-4-Scout-17B-16E-Instruct / graph_reasoning_triples",
+    "dataset": "PUGG",
+    "f1": 0.6076388888888888,
+    "precision": 0.9668508287292817,
+    "recall": 0.4430379746835443,
+    "accuracy": 0.5903323262839879,
+    "auprc": 0.8271431737668259
+  },
+  {
+    "method": "gpt-5-mini / graph_reasoning_triples",
+    "dataset": "PUGG",
+    "f1": 0.8123791102514507,
+    "precision": 0.9513023782559457,
+    "recall": 0.7088607594936709,
+    "accuracy": 0.7655589123867069,
+    "auprc": 0.8828001408601557
+  },
+  {
+    "method": "gpt-5-mini / graph",
+    "dataset": "PUGG",
+    "f1": 0.8260240963855422,
+    "precision": 0.9629213483146067,
+    "recall": 0.7232067510548523,
+    "accuracy": 0.7818731117824773,
+    "auprc": 0.8945785310142123
+  },
+  {
+    "method": "most_frequent_class",
+    "dataset": "PUGG",
+    "f1": 0.8345070422535211,
+    "precision": 0.716012084592145,
+    "recall": 1.0,
+    "accuracy": 0.716012084592145,
+    "auprc": 0.716012084592145
+  },
+  {
+    "method": "random",
+    "dataset": "PUGG",
+    "f1": 0.5877949848678861,
+    "precision": 0.7180128675285583,
+    "recall": 0.4976090014064698,
+    "accuracy": 0.500503524672709,
+    "auprc": 0.7172931048787957,
+    "f1_std": 0.018030583139294554,
+    "precision_std": 0.015999316233037224,
+    "recall_std": 0.018260289583254527,
+    "accuracy_std": 0.01888533038425949,
+    "auprc_std": 0.008079177753177466
+  }
+]

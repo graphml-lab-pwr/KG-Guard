@@ -1,0 +1,29 @@
+# @package _global_
+
+defaults:
+  - override /model: graph_text/graph_transformer
+  - _self_
+
+training:
+  max_epochs: 300
+  early_stopping_patience: 50
+
+wandb:
+  project: llm-kbqa-hallucinations-ablation-gnn
+
+model:
+  graph_model:
+    hidden_channels: 256
+    out_channels: 256
+    question_marking_strategy: lookup
+    answer_marking_strategy: lookup
+    reasoning_triples_marking_strategy: none
+    question_node: all_nodes__learnable
+
+hydra:
+  sweep:
+    dir: data/training/question_node_ablation_exp/${model.name}/question_node_all_nodes/${dataset.name}/${qa_method.name}/${qa_method.output_subdir}
+    subdir: seed_${training.seed}
+  sweeper:
+    params:
+      training.seed: 1, 2, 3

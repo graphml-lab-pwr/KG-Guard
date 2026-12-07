@@ -1,0 +1,23 @@
+\begin{table}
+\caption{Sampled dataset statistics.}
+\label{tab:kbqa_dataset_stats}
+\begin{tabular}{lllllll}
+\toprule
+ &  & n_labeled & n_pos & n_neg & pos_rate & n_graphs \\
+dataset & variant &  &  &  &  &  \\
+\midrule
+\multirow[t]{3}{*}{WebQSP} & hallucination & 8677 & 4592 & 4085 & 52.9 & 2332 \\
+ & kbqa_original & 43768 & 38115 & 5653 & 87.1 & 2826 \\
+ & kbqa_sampled & 8677 ± 0.0 & 4592 ± 0.0 & 4085 ± 0.0 & 52.9 ± 0.0 & 2387 ± 8.7 \\
+\cline{1-7}
+\multirow[t]{3}{*}{CWQ} & hallucination & 33206 & 20833 & 12373 & 62.7 & 17223 \\
+ & kbqa_original & 456141 & 438020 & 18121 & 96.0 & 27631 \\
+ & kbqa_sampled & 33206 ± 0.0 & 20833 ± 0.0 & 12373 ± 0.0 & 62.7 ± 0.0 & 16154 ± 46.9 \\
+\cline{1-7}
+\multirow[t]{3}{*}{PUGG} & hallucination & 5467 & 3916 & 1551 & 71.6 & 2777 \\
+ & kbqa_original & 350208 & 348000 & 2208 & 99.4 & 3589 \\
+ & kbqa_sampled & 5467 ± 0.0 & 3916 ± 0.0 & 1551 ± 0.0 & 71.6 ± 0.0 & 1683 ± 5.9 \\
+\cline{1-7}
+\bottomrule
+\end{tabular}
+\end{table}

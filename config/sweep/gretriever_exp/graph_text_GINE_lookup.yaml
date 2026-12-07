@@ -1,0 +1,29 @@
+# @package _global_
+
+defaults:
+  - override /model: graph_text/gine
+  - _self_
+
+training:
+  max_epochs: 300
+  early_stopping_patience: 50
+
+wandb:
+  project: llm-kbqa-hallucinations-gretriever
+
+model:
+  graph_model:
+    hidden_channels: 256
+    out_channels: 256
+    question_marking_strategy: lookup
+    answer_marking_strategy: lookup
+    reasoning_triples_marking_strategy: none
+    question_node: question_entity_nodes__learnable
+
+hydra:
+  sweep:
+    dir: data/training/gretriever_exp/${model.name}/${dataset.name}/${qa_method.name}/${qa_method.output_subdir}
+    subdir: seed_${training.seed}
+  sweeper:
+    params:
+      training.seed: 1, 2, 3

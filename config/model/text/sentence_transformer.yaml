@@ -1,0 +1,11 @@
+type: text
+name: ${.type}_${.text_model.name}
+
+text_model:
+  type: SentenceTransformer
+  name: all-roberta-large-v1
+  path: 'sentence-transformers/all-roberta-large-v1'
+  q_emb_dim: 1024
+  text_input: question
+  classifier_hidden_dim: 500
+  classifier_dropout: 0.5

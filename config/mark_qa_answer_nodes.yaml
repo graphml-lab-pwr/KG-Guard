@@ -1,0 +1,9 @@
+defaults:
+  - llm_judge: ../llm/api/gpt-5.4-nano
+  - dataset: ???
+  - qa_method: gretriever
+  - prompt: judge/qa_answers_judge
+  - _self_
+
+qa_answers_raw_dir: data/predictions/qa_answers_raw/${dataset.name}/gretriever
+output_dir: data/predictions/qa_answers/${dataset.name}/${qa_method.name}/${qa_method.output_subdir}

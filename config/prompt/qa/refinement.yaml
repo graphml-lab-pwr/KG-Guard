@@ -1,0 +1,5 @@
+name: refinement
+feedback_prompt: |
+  The following answers from your previous response are likely incorrect based on the graph provided: {hallucinated_answers}.
+  Re-examine the graph triples carefully and revise your answer.
+  If no correct answer can be found in the graph, use "unknown".

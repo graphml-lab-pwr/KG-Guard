@@ -1,0 +1,10 @@
+defaults:
+  - llm: ???
+  - dataset: ???
+  - qa_method: structured_kaping
+  - _self_
+
+n_samples: 10
+temperature: 1.0
+cache_path: data/selfcheck_cache/${dataset.name}/${llm.name}.db
+output_dir: data/predictions/baselines/selfcheck/${dataset.name}/${llm.name}

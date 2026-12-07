@@ -1,0 +1,10 @@
+defaults:
+  - llm: ???
+  - dataset: ???
+  - processed_dataset: ???
+  - qa_method: ???
+  - prompt: llm_baseline
+  - _self_
+
+output_path: data/predictions/baselines/llm/${dataset.name}/${qa_method.name}/${qa_method.output_subdir}/${prompt.name}/${llm.name}
+cache_path: data/baseline_llm_cache/${dataset.name}/${llm.name}.db

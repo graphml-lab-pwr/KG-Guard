@@ -1,0 +1,9 @@
+# @package _global_
+
+hydra:
+  sweep:
+    dir: data/training/kbqa_gnn/${model.name}/${dataset.name}
+    subdir: seed_${training.seed}
+  sweeper:
+    params:
+      training.seed: 1, 2, 3

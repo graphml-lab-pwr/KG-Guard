@@ -1,0 +1,6 @@
+defaults:
+  - _self_
+
+dataset: ${dataset}
+
+qa_answers: data/predictions/qa_answers/${dataset.name}/${qa_method.name}/${qa_method.output_subdir}

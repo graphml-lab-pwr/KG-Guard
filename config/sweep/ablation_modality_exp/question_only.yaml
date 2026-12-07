@@ -1,0 +1,24 @@
+# @package _global_
+
+defaults:
+  - override /model: text/sentence_transformer
+  - _self_
+
+training:
+  max_epochs: 300
+  early_stopping_patience: 50
+
+wandb:
+  project: llm-kbqa-hallucinations-ablation-modality
+
+model:
+  text_model:
+    text_input: question
+
+hydra:
+  sweep:
+    dir: data/training/ablation_modality_exp/question_only/${dataset.name}/${qa_method.name}/${qa_method.output_subdir}
+    subdir: seed_${training.seed}
+  sweeper:
+    params:
+      training.seed: 1, 2, 3

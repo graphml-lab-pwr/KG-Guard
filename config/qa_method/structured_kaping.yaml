@@ -1,0 +1,8 @@
+defaults:
+  - prompt: ../../prompt/qa/structured_kaping
+  - _self_
+
+name: structured_kaping
+
+llm_name: ${llm.name}
+output_subdir: ${.llm_name}/${.prompt.name}

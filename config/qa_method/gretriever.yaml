@@ -1,0 +1,2 @@
+name: gretriever
+output_subdir: llama2_7b_chat/gat_frozen_pt

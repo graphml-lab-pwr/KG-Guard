@@ -1,0 +1,36 @@
+defaults:
+  - dataset: ???
+  - llm: local/llama2_7b_chat
+  - _self_
+
+output_dir: data/predictions/qa_answers_raw/${dataset.name}/gretriever
+checkpoint_dir: data/training_gretriever/${dataset.name}
+
+gnn:
+  hidden_channels: 1024
+  out_channels: 1024
+  num_layers: 4
+  heads: 4
+
+training:
+  max_epochs: 10
+  batch_size: 4
+  eval_batch_size: 8
+  learning_rate: 1e-5
+  weight_decay: 0.05
+  seed: 42
+  max_out_tokens: 32
+  log_steps: 10
+  num_workers: 2
+
+wandb:
+  project: llm-kbqa-hallucinations-long
+  name: null
+  tags:
+    - gretriever
+    - ${dataset.name}
+  enabled: true
+
+hydra:
+  run:
+    dir: ${checkpoint_dir}

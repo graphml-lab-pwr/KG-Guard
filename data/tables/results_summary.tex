@@ -1,0 +1,25 @@
+\begin{table}
+\caption{Hallucination detection results (F1, \%) across all methods and datasets, sorted by rank.}
+\label{tab:results_summary}
+\begin{tabular}{lllll}
+\toprule
+ & WQSP & CWQ & PUGG &  \\
+ & F1 & F1 & F1 & Rank \\
+Method &  &  &  &  \\
+\midrule
+GraphTransformer / lookup & \textbf{82.0 ± 0.7} & 87.4 ± 0.2 & 84.3 ± 1.0 & \textbf{1.7} \\
+GINE / lookup & 81.2 ± 0.3 & 87.1 ± 0.3 & 83.1 ± 1.0 & 3.3 \\
+GAT / lookup & 79.8 ± 1.2 & 86.3 ± 0.7 & 82.7 ± 2.7 & 4.3 \\
+selfcheck n=10 & 61.2 & 84.0 & \textbf{85.5} & 4.3 \\
+most frequent class & 65.9 & 83.5 & 83.5 & 5.0 \\
+RoBERTa (fine-tuned) & 63.7 ± 5.2 & \textbf{87.7 ± 0.7} & 76.7 ± 2.6 & 5.0 \\
+selfcheck n=5 & 58.9 & 82.3 & 83.9 & 6.7 \\
+gpt-5-mini / graph reasoning triples & 59.2 & 84.2 & 81.2 & 6.7 \\
+gpt-5-mini / graph & 55.9 & 82.6 & 82.6 & 8.0 \\
+Llama-4-Scout-17B-16E-Instruct / graph reasoning & 36.5 & 61.3 & 61.3 & 11.3 \\
+Llama-4-Scout-17B-16E-Instruct / graph & 36.7 & 60.2 & 68.8 & 11.3 \\
+Llama-4-Scout-17B-16E-Instruct / graph reasoning triples & 41.0 & 61.2 & 60.8 & 11.3 \\
+random & 49.6 ± 1.0 & 58.3 ± 0.5 & 58.8 ± 1.8 & 12.0 \\
+\bottomrule
+\end{tabular}
+\end{table}

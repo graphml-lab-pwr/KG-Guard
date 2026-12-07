@@ -1,0 +1,8 @@
+defaults:
+  - llm: api/Llama-4-Scout-17B-16E-Instruct
+  - dataset: ???
+  - processed_dataset: qa_answers
+  - qa_method: structured_kaping
+  - _self_
+
+output_dir: data/preprocessed/${dataset.name}/${qa_method.name}/${qa_method.output_subdir}

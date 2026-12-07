@@ -1,0 +1,119 @@
+[
+  {
+    "Method": "KG-Guard (GINE)",
+    "rank_main": 3.3333333333333335,
+    "rank_topk": 1.6666666666666667,
+    "rank_additional_llms": 1.5,
+    "rank_gretriever": 3.0,
+    "n_pipelines": 4,
+    "avg_rank": 2.375
+  },
+  {
+    "Method": "KG-Guard (GraphTransformer)",
+    "rank_main": 1.6666666666666667,
+    "rank_topk": 3.3333333333333335,
+    "rank_additional_llms": 2.8333333333333335,
+    "rank_gretriever": 3.0,
+    "n_pipelines": 4,
+    "avg_rank": 2.7083333333333335
+  },
+  {
+    "Method": "KG-Guard (GAT)",
+    "rank_main": 4.333333333333333,
+    "rank_topk": 2.6666666666666665,
+    "rank_additional_llms": 3.1666666666666665,
+    "rank_gretriever": 4.666666666666667,
+    "n_pipelines": 4,
+    "avg_rank": 3.708333333333333
+  },
+  {
+    "Method": "SelfCheck (N=10)",
+    "rank_main": 4.333333333333333,
+    "rank_topk": 3.6666666666666665,
+    "rank_additional_llms": 4.666666666666667,
+    "rank_gretriever": NaN,
+    "n_pipelines": 3,
+    "avg_rank": 4.222222222222222
+  },
+  {
+    "Method": "RoBERTa (fine-tuned)",
+    "rank_main": 5.0,
+    "rank_topk": 6.333333333333333,
+    "rank_additional_llms": 5.666666666666667,
+    "rank_gretriever": 3.6666666666666665,
+    "n_pipelines": 4,
+    "avg_rank": 5.166666666666667
+  },
+  {
+    "Method": "SelfCheck (N=5)",
+    "rank_main": 6.666666666666667,
+    "rank_topk": 5.666666666666667,
+    "rank_additional_llms": 5.333333333333333,
+    "rank_gretriever": NaN,
+    "n_pipelines": 3,
+    "avg_rank": 5.888888888888889
+  },
+  {
+    "Method": "Most Frequent",
+    "rank_main": 5.0,
+    "rank_topk": 5.666666666666667,
+    "rank_additional_llms": 9.166666666666666,
+    "rank_gretriever": 6.333333333333333,
+    "n_pipelines": 4,
+    "avg_rank": 6.541666666666667
+  },
+  {
+    "Method": "GPT 5 Mini (G)",
+    "rank_main": 8.0,
+    "rank_topk": 9.333333333333334,
+    "rank_additional_llms": 8.666666666666666,
+    "rank_gretriever": 1.0,
+    "n_pipelines": 4,
+    "avg_rank": 6.75
+  },
+  {
+    "Method": "GPT 5 Mini (G+RS+RT)",
+    "rank_main": 6.666666666666667,
+    "rank_topk": 7.0,
+    "rank_additional_llms": 6.666666666666667,
+    "rank_gretriever": NaN,
+    "n_pipelines": 3,
+    "avg_rank": 6.777777777777779
+  },
+  {
+    "Method": "Llama Scout (G)",
+    "rank_main": 11.333333333333334,
+    "rank_topk": 12.0,
+    "rank_additional_llms": 9.833333333333334,
+    "rank_gretriever": 6.333333333333333,
+    "n_pipelines": 4,
+    "avg_rank": 9.875000000000002
+  },
+  {
+    "Method": "Random",
+    "rank_main": 12.0,
+    "rank_topk": 9.666666666666666,
+    "rank_additional_llms": 10.0,
+    "rank_gretriever": 8.0,
+    "n_pipelines": 4,
+    "avg_rank": 9.916666666666666
+  },
+  {
+    "Method": "Llama Scout (G+RS+RT)",
+    "rank_main": 11.333333333333334,
+    "rank_topk": 11.0,
+    "rank_additional_llms": 11.333333333333334,
+    "rank_gretriever": NaN,
+    "n_pipelines": 3,
+    "avg_rank": 11.222222222222223
+  },
+  {
+    "Method": "Llama Scout (G+RS)",
+    "rank_main": 11.333333333333334,
+    "rank_topk": NaN,
+    "rank_additional_llms": 12.166666666666666,
+    "rank_gretriever": NaN,
+    "n_pipelines": 2,
+    "avg_rank": 11.75
+  }
+]

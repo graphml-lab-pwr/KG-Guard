@@ -1,0 +1,858 @@
+stages:
+  process_datasets:
+    foreach:
+      - WebQuestionsSP
+      - ComplexWebQuestions
+      - PUGG
+    do:
+      cmd: >
+        PYTHONPATH=. python scripts/process_datasets.py --dataset-name ${item}
+      outs:
+          - data/datasets/${item}
+
+  process_datasets_topk:
+    foreach:
+      - WebQuestionsSP_topk
+      - ComplexWebQuestions_topk
+      - PUGG_topk
+    do:
+      cmd: >
+        PYTHONPATH=. python scripts/process_datasets.py --dataset-name ${item}
+      outs:
+          - data/datasets/${item}
+
+  predict_qa:
+    foreach:
+      - dataset: WebQuestionsSP
+        llm: api/Llama-4-Scout-17B-16E-Instruct
+        qa_method: structured_kaping
+        subdir: Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      - dataset: ComplexWebQuestions
+        llm: api/Llama-4-Scout-17B-16E-Instruct
+        qa_method: structured_kaping
+        subdir: Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      - dataset: PUGG
+        llm: api/Llama-4-Scout-17B-16E-Instruct
+        qa_method: structured_kaping
+        subdir: Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      - dataset: WebQuestionsSP
+        llm: api/gemma-4-e4b-it
+        qa_method: structured_kaping
+        subdir: gemma-4-e4b-it/structured_kaping
+      - dataset: ComplexWebQuestions
+        llm: api/gemma-4-e4b-it
+        qa_method: structured_kaping
+        subdir: gemma-4-e4b-it/structured_kaping
+      - dataset: PUGG
+        llm: api/gemma-4-e4b-it
+        qa_method: structured_kaping
+        subdir: gemma-4-e4b-it/structured_kaping
+      - dataset: WebQuestionsSP
+        llm: api/gpt-oss-20b
+        qa_method: structured_kaping
+        subdir: gpt-oss-20b/structured_kaping
+      - dataset: ComplexWebQuestions
+        llm: api/gpt-oss-20b
+        qa_method: structured_kaping
+        subdir: gpt-oss-20b/structured_kaping
+      - dataset: PUGG
+        llm: api/gpt-oss-20b
+        qa_method: structured_kaping
+        subdir: gpt-oss-20b/structured_kaping
+    do:
+      cmd: >
+        PYTHONPATH=. python scripts/predict_qa.py
+        dataset=${item.dataset}
+        llm=${item.llm}
+        qa_method=${item.qa_method}
+      outs:
+        - data/predictions/qa_answers/${item.dataset}/${item.qa_method}/${item.subdir}
+
+  predict_qa_topk:
+    foreach:
+      - dataset: WebQuestionsSP_topk
+        llm: api/Llama-4-Scout-17B-16E-Instruct
+        qa_method: structured_kaping
+        subdir: Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      - dataset: ComplexWebQuestions_topk
+        llm: api/Llama-4-Scout-17B-16E-Instruct
+        qa_method: structured_kaping
+        subdir: Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      - dataset: PUGG_topk
+        llm: api/Llama-4-Scout-17B-16E-Instruct
+        qa_method: structured_kaping
+        subdir: Llama-4-Scout-17B-16E-Instruct/structured_kaping
+    do:
+      cmd: >
+        PYTHONPATH=. python scripts/predict_qa.py
+        dataset=${item.dataset}
+        llm=${item.llm}
+        qa_method=${item.qa_method}
+      outs:
+        - data/predictions/qa_answers/${item.dataset}/${item.qa_method}/${item.subdir}
+
+  baseline_llm_llama_scout:
+    foreach:
+      - dataset: WebQuestionsSP
+        prompt: baseline_llm/graph
+        subdir: Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph/Llama-4-Scout-17B-16E-Instruct
+      - dataset: WebQuestionsSP
+        prompt: baseline_llm/graph_reasoning
+        subdir: Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph_reasoning/Llama-4-Scout-17B-16E-Instruct
+      - dataset: WebQuestionsSP
+        prompt: baseline_llm/graph_reasoning_triples
+        subdir: Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph_reasoning_triples/Llama-4-Scout-17B-16E-Instruct
+      - dataset: ComplexWebQuestions
+        prompt: baseline_llm/graph
+        subdir: Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph/Llama-4-Scout-17B-16E-Instruct
+      - dataset: ComplexWebQuestions
+        prompt: baseline_llm/graph_reasoning
+        subdir: Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph_reasoning/Llama-4-Scout-17B-16E-Instruct
+      - dataset: ComplexWebQuestions
+        prompt: baseline_llm/graph_reasoning_triples
+        subdir: Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph_reasoning_triples/Llama-4-Scout-17B-16E-Instruct
+      - dataset: PUGG
+        prompt: baseline_llm/graph
+        subdir: Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph/Llama-4-Scout-17B-16E-Instruct
+      - dataset: PUGG
+        prompt: baseline_llm/graph_reasoning
+        subdir: Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph_reasoning/Llama-4-Scout-17B-16E-Instruct
+      - dataset: PUGG
+        prompt: baseline_llm/graph_reasoning_triples
+        subdir: Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph_reasoning_triples/Llama-4-Scout-17B-16E-Instruct
+    do:
+      cmd: >
+        PYTHONPATH=. python scripts/baselines/llm.py
+        dataset=${item.dataset}
+        processed_dataset=qa_answers
+        llm=api/Llama-4-Scout-17B-16E-Instruct
+        qa_method=structured_kaping
+        qa_method.llm_name=Llama-4-Scout-17B-16E-Instruct
+        prompt=${item.prompt}
+      outs:
+        - data/predictions/baselines/llm/${item.dataset}/structured_kaping/${item.subdir}
+
+  baseline_llm_llama_scout_topk:
+    foreach:
+      - dataset: WebQuestionsSP_topk
+        prompt: baseline_llm/graph
+        subdir: Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph/Llama-4-Scout-17B-16E-Instruct
+      - dataset: WebQuestionsSP_topk
+        prompt: baseline_llm/graph_reasoning_triples
+        subdir: Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph_reasoning_triples/Llama-4-Scout-17B-16E-Instruct
+      - dataset: ComplexWebQuestions_topk
+        prompt: baseline_llm/graph
+        subdir: Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph/Llama-4-Scout-17B-16E-Instruct
+      - dataset: ComplexWebQuestions_topk
+        prompt: baseline_llm/graph_reasoning_triples
+        subdir: Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph_reasoning_triples/Llama-4-Scout-17B-16E-Instruct
+      - dataset: PUGG_topk
+        prompt: baseline_llm/graph
+        subdir: Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph/Llama-4-Scout-17B-16E-Instruct
+      - dataset: PUGG_topk
+        prompt: baseline_llm/graph_reasoning_triples
+        subdir: Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph_reasoning_triples/Llama-4-Scout-17B-16E-Instruct
+    do:
+      cmd: >
+        PYTHONPATH=. python scripts/baselines/llm.py
+        dataset=${item.dataset}
+        processed_dataset=qa_answers
+        llm=api/Llama-4-Scout-17B-16E-Instruct
+        qa_method=structured_kaping
+        qa_method.llm_name=Llama-4-Scout-17B-16E-Instruct
+        prompt=${item.prompt}
+      outs:
+        - data/predictions/baselines/llm/${item.dataset}/structured_kaping/${item.subdir}
+
+  preprocess_gnn:
+    foreach:
+      - WebQuestionsSP
+      - ComplexWebQuestions
+      - PUGG
+    do:
+      cmd: >
+        PYTHONPATH=. python scripts/method/preprocess_gnn.py
+        dataset=${item}
+      outs:
+        - data/preprocessed/${item}/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+
+  text_encoder_exp:
+    foreach:
+      - {dataset: WebQuestionsSP, model: roberta_large}
+      - {dataset: ComplexWebQuestions, model: roberta_large}
+      - {dataset: PUGG, model: polish_roberta_large}
+    do:
+      cmd: >
+        TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_text_encoder.py
+        --multirun +sweep=text_encoder_exp/${item.model} dataset=${item.dataset}
+      deps:
+        - data/preprocessed/${item.dataset}/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+        - scripts/method/train_text_encoder.py
+        - llm_kg/models/text_encoder
+      outs:
+        - data/training_text_encoder/${item.model}/${item.dataset}/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+
+  text_encoder_exp_gpt_oss:
+    foreach:
+      - {dataset: WebQuestionsSP, model: roberta_large}
+      - {dataset: ComplexWebQuestions, model: roberta_large}
+      - {dataset: PUGG, model: polish_roberta_large}
+    do:
+      cmd: >
+        TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_text_encoder.py
+        --multirun +sweep=text_encoder_exp/${item.model} dataset=${item.dataset} llm=api/gpt-oss-20b
+      deps:
+        - data/preprocessed/${item.dataset}/structured_kaping/gpt-oss-20b/structured_kaping
+        - scripts/method/train_text_encoder.py
+        - llm_kg/models/text_encoder
+      outs:
+        - data/training_text_encoder/${item.model}/${item.dataset}/structured_kaping/gpt-oss-20b/structured_kaping
+
+  text_encoder_exp_gemma_4_e4b_it:
+    foreach:
+      - {dataset: WebQuestionsSP, model: roberta_large}
+      - {dataset: ComplexWebQuestions, model: roberta_large}
+      - {dataset: PUGG, model: polish_roberta_large}
+    do:
+      cmd: >
+        TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_text_encoder.py
+        --multirun +sweep=text_encoder_exp/${item.model} dataset=${item.dataset} llm=api/gemma-4-e4b-it
+      deps:
+        - data/preprocessed/${item.dataset}/structured_kaping/gemma-4-e4b-it/structured_kaping
+        - scripts/method/train_text_encoder.py
+        - llm_kg/models/text_encoder
+      outs:
+        - data/training_text_encoder/${item.model}/${item.dataset}/structured_kaping/gemma-4-e4b-it/structured_kaping
+
+  text_encoder_exp_gretriever:
+    foreach:
+      - {dataset: WebQuestionsSP, model: roberta_large}
+      - {dataset: ComplexWebQuestions, model: roberta_large}
+      - {dataset: PUGG, model: polish_roberta_large}
+    do:
+      cmd: >
+        TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_text_encoder.py
+        --multirun +sweep=text_encoder_exp/${item.model} dataset=${item.dataset} qa_method=gretriever
+      deps:
+        - data/preprocessed/${item.dataset}/gretriever/llama2_7b_chat/gat_frozen_pt
+        - scripts/method/train_text_encoder.py
+        - llm_kg/models/text_encoder
+      outs:
+        - data/training_text_encoder/${item.model}/${item.dataset}/gretriever/llama2_7b_chat/gat_frozen_pt
+
+  text_encoder_exp_topk:
+    foreach:
+      - {dataset: WebQuestionsSP_topk, model: roberta_large}
+      - {dataset: ComplexWebQuestions_topk, model: roberta_large}
+      - {dataset: PUGG_topk, model: polish_roberta_large}
+    do:
+      cmd: >
+        TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_text_encoder.py
+        --multirun +sweep=text_encoder_exp/${item.model} dataset=${item.dataset}
+      deps:
+        - data/preprocessed/${item.dataset}/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+        - scripts/method/train_text_encoder.py
+        - llm_kg/models/text_encoder
+      outs:
+        - data/training_text_encoder/${item.model}/${item.dataset}/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+
+  preprocess_gnn_topk:
+    foreach:
+      - WebQuestionsSP_topk
+      - ComplexWebQuestions_topk
+      - PUGG_topk
+    do:
+      cmd: >
+        PYTHONPATH=. python scripts/method/preprocess_gnn.py
+        dataset=${item}
+      outs:
+        - data/preprocessed/${item}/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+
+  preprocess_gnn_gemma_4_e4b_it:
+    foreach:
+      - WebQuestionsSP
+      - ComplexWebQuestions
+      - PUGG
+    do:
+      cmd: >
+        PYTHONPATH=. python scripts/method/preprocess_gnn.py
+        dataset=${item}
+        llm=api/gemma-4-e4b-it
+      outs:
+        - data/preprocessed/${item}/structured_kaping/gemma-4-e4b-it/structured_kaping
+
+  preprocess_gnn_gpt_oss:
+    foreach:
+      - WebQuestionsSP
+      - ComplexWebQuestions
+      - PUGG
+    do:
+      cmd: >
+        PYTHONPATH=. python scripts/method/preprocess_gnn.py
+        dataset=${item}
+        llm=api/gpt-oss-20b
+      outs:
+        - data/preprocessed/${item}/structured_kaping/gpt-oss-20b/structured_kaping
+
+  train_gretriever:
+    foreach:
+      - WebQuestionsSP
+      - ComplexWebQuestions
+      - PUGG
+    do:
+      cmd: >
+        PYTHONPATH=. python scripts/method/train_gretriever.py
+        dataset=${item}
+      outs:
+        - data/training_gretriever/${item}
+        - data/predictions/qa_answers_raw/${item}/gretriever
+
+  mark_qa_answer_nodes_gretriever:
+    foreach:
+      - WebQuestionsSP
+      - ComplexWebQuestions
+      - PUGG
+    do:
+      cmd: >
+        PYTHONPATH=. python scripts/mark_qa_answer_nodes.py
+        dataset=${item}
+      deps:
+        - data/predictions/qa_answers_raw/${item}/gretriever
+      outs:
+        - data/predictions/qa_answers/${item}/gretriever/llama2_7b_chat/gat_frozen_pt
+
+  preprocess_gnn_gretriever:
+    foreach:
+      - WebQuestionsSP
+      - ComplexWebQuestions
+      - PUGG
+    do:
+      cmd: >
+        PYTHONPATH=. python scripts/method/preprocess_gnn.py
+        dataset=${item}
+        qa_method=gretriever
+      outs:
+        - data/preprocessed/${item}/gretriever/llama2_7b_chat/gat_frozen_pt
+
+  train_gnn_gretriever:
+    foreach:
+      - {dataset: WebQuestionsSP, model: graph_text_GraphTransformer}
+      - {dataset: ComplexWebQuestions, model: graph_text_GraphTransformer}
+      - {dataset: PUGG, model: graph_text_GraphTransformer}
+      - {dataset: WebQuestionsSP, model: graph_text_GAT}
+      - {dataset: ComplexWebQuestions, model: graph_text_GAT}
+      - {dataset: PUGG, model: graph_text_GAT}
+      - {dataset: WebQuestionsSP, model: graph_text_GINE}
+      - {dataset: ComplexWebQuestions, model: graph_text_GINE}
+      - {dataset: PUGG, model: graph_text_GINE}
+    do:
+      cmd: >
+        TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+        --multirun +sweep=gretriever_exp/${item.model}_lookup
+        dataset=${item.dataset}
+        qa_method=gretriever
+      outs:
+        - data/training/gretriever_exp/${item.model}/${item.dataset}/gretriever/llama2_7b_chat/gat_frozen_pt
+
+  new_variants_exp:
+    foreach:
+      - {dataset: PUGG, model: graph_text_GraphTransformer, marking: lookup}
+      - {dataset: WebQuestionsSP, model: graph_text_GraphTransformer, marking: lookup}
+      - {dataset: ComplexWebQuestions, model: graph_text_GraphTransformer, marking: lookup}
+      - {dataset: PUGG, model: graph_text_GAT, marking: lookup}
+      - {dataset: WebQuestionsSP, model: graph_text_GAT, marking: lookup}
+      - {dataset: ComplexWebQuestions, model: graph_text_GAT, marking: lookup}
+      - {dataset: PUGG, model: graph_text_GINE, marking: lookup}
+      - {dataset: WebQuestionsSP, model: graph_text_GINE, marking: lookup}
+      - {dataset: ComplexWebQuestions, model: graph_text_GINE, marking: lookup}
+    do:
+      cmd: >
+        TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+        --multirun +sweep=new_variants_exp/${item.model}_${item.marking}
+        dataset=${item.dataset}
+      outs:
+        - data/training/new_variants_exp/${item.model}/${item.marking}/${item.dataset}/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+
+  arch_ablation_exp:
+    foreach:
+      - {dataset: PUGG, model: graph_text_GCN, marking: lookup}
+      - {dataset: WebQuestionsSP, model: graph_text_GCN, marking: lookup}
+      - {dataset: ComplexWebQuestions, model: graph_text_GCN, marking: lookup}
+      - {dataset: PUGG, model: graph_text_GraphSAGE, marking: lookup}
+      - {dataset: WebQuestionsSP, model: graph_text_GraphSAGE, marking: lookup}
+      - {dataset: ComplexWebQuestions, model: graph_text_GraphSAGE, marking: lookup}
+    do:
+      cmd: >
+        TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+        --multirun +sweep=arch_ablation_exp/${item.model}_${item.marking}
+        dataset=${item.dataset}
+      outs:
+        - data/training/arch_ablation_exp/${item.model}/${item.marking}/${item.dataset}/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+
+  new_variants_exp_topk:
+    foreach:
+      - {dataset: PUGG_topk, model: graph_text_GraphTransformer, marking: lookup}
+      - {dataset: WebQuestionsSP_topk, model: graph_text_GraphTransformer, marking: lookup}
+      - {dataset: ComplexWebQuestions_topk, model: graph_text_GraphTransformer, marking: lookup}
+      - {dataset: PUGG_topk, model: graph_text_GAT, marking: lookup}
+      - {dataset: WebQuestionsSP_topk, model: graph_text_GAT, marking: lookup}
+      - {dataset: ComplexWebQuestions_topk, model: graph_text_GAT, marking: lookup}
+      - {dataset: PUGG_topk, model: graph_text_GINE, marking: lookup}
+      - {dataset: WebQuestionsSP_topk, model: graph_text_GINE, marking: lookup}
+      - {dataset: ComplexWebQuestions_topk, model: graph_text_GINE, marking: lookup}
+    do:
+      cmd: >
+        TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+        --multirun +sweep=new_variants_exp/${item.model}_${item.marking}
+        dataset=${item.dataset}
+      outs:
+        - data/training/new_variants_exp/${item.model}/${item.marking}/${item.dataset}/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+
+  new_variants_exp_gemma_4_e4b_it:
+    foreach:
+      - {dataset: PUGG, model: graph_text_GraphTransformer, marking: lookup}
+      - {dataset: WebQuestionsSP, model: graph_text_GraphTransformer, marking: lookup}
+      - {dataset: ComplexWebQuestions, model: graph_text_GraphTransformer, marking: lookup}
+      - {dataset: PUGG, model: graph_text_GAT, marking: lookup}
+      - {dataset: WebQuestionsSP, model: graph_text_GAT, marking: lookup}
+      - {dataset: ComplexWebQuestions, model: graph_text_GAT, marking: lookup}
+      - {dataset: PUGG, model: graph_text_GINE, marking: lookup}
+      - {dataset: WebQuestionsSP, model: graph_text_GINE, marking: lookup}
+      - {dataset: ComplexWebQuestions, model: graph_text_GINE, marking: lookup}
+    do:
+      cmd: >
+        TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+        --multirun +sweep=new_variants_exp/${item.model}_${item.marking}
+        dataset=${item.dataset}
+        llm=api/gemma-4-e4b-it
+      deps:
+        - data/preprocessed/${item.dataset}/structured_kaping/gemma-4-e4b-it/structured_kaping
+      outs:
+        - data/training/new_variants_exp/${item.model}/${item.marking}/${item.dataset}/structured_kaping/gemma-4-e4b-it/structured_kaping
+
+  new_variants_exp_gpt_oss:
+    foreach:
+      - {dataset: PUGG, model: graph_text_GraphTransformer, marking: lookup}
+      - {dataset: WebQuestionsSP, model: graph_text_GraphTransformer, marking: lookup}
+      - {dataset: ComplexWebQuestions, model: graph_text_GraphTransformer, marking: lookup}
+      - {dataset: PUGG, model: graph_text_GAT, marking: lookup}
+      - {dataset: WebQuestionsSP, model: graph_text_GAT, marking: lookup}
+      - {dataset: ComplexWebQuestions, model: graph_text_GAT, marking: lookup}
+      - {dataset: PUGG, model: graph_text_GINE, marking: lookup}
+      - {dataset: WebQuestionsSP, model: graph_text_GINE, marking: lookup}
+      - {dataset: ComplexWebQuestions, model: graph_text_GINE, marking: lookup}
+    do:
+      cmd: >
+        TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+        --multirun +sweep=new_variants_exp/${item.model}_${item.marking}
+        dataset=${item.dataset}
+        llm=api/gpt-oss-20b
+      deps:
+        - data/preprocessed/${item.dataset}/structured_kaping/gpt-oss-20b/structured_kaping
+      outs:
+        - data/training/new_variants_exp/${item.model}/${item.marking}/${item.dataset}/structured_kaping/gpt-oss-20b/structured_kaping
+
+  ablation_exp_gnn:
+    foreach:
+      - {dataset: PUGG, base: lookup, variant: no_node_marking}
+      - {dataset: PUGG, base: lookup, variant: no_question_node}
+      - {dataset: PUGG, base: lookup, variant: no_node_marking_no_question_node}
+      - {dataset: WebQuestionsSP, base: lookup, variant: no_node_marking}
+      - {dataset: WebQuestionsSP, base: lookup, variant: no_question_node}
+      - {dataset: WebQuestionsSP, base: lookup, variant: no_node_marking_no_question_node}
+      - {dataset: ComplexWebQuestions, base: lookup, variant: no_node_marking}
+      - {dataset: ComplexWebQuestions, base: lookup, variant: no_question_node}
+      - {dataset: ComplexWebQuestions, base: lookup, variant: no_node_marking_no_question_node}
+    do:
+      cmd: >
+        TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+        --multirun +sweep=ablation_exp/${item.base}__${item.variant}
+        dataset=${item.dataset}
+      outs:
+        - data/training/ablation_exp/graph_text_GraphTransformer/${item.variant}/${item.dataset}/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+
+  question_node_ablation_exp:
+    foreach:
+      - {dataset: PUGG, variant: question_node_all_nodes}
+      - {dataset: PUGG, variant: question_node_answer_nodes}
+      - {dataset: WebQuestionsSP, variant: question_node_all_nodes}
+      - {dataset: WebQuestionsSP, variant: question_node_answer_nodes}
+      - {dataset: ComplexWebQuestions, variant: question_node_all_nodes}
+      - {dataset: ComplexWebQuestions, variant: question_node_answer_nodes}
+    do:
+      cmd: >
+        TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+        --multirun +sweep=question_node_ablation_exp/${item.variant}
+        dataset=${item.dataset}
+      outs:
+        - data/training/question_node_ablation_exp/graph_text_GraphTransformer/${item.variant}/${item.dataset}/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+
+  preprocess_gnn_kbqa:
+    foreach:
+      - WebQuestionsSP
+      - ComplexWebQuestions
+      - PUGG
+    do:
+      cmd: >
+        PYTHONPATH=. python scripts/method/preprocess_gnn_kbqa.py
+        dataset=${item}
+      outs:
+        - data/preprocessed_kbqa/${item}/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+
+  kbqa_exp_sampling:
+    foreach:
+      - WebQuestionsSP
+      - ComplexWebQuestions
+      - PUGG
+    do:
+      cmd: >
+        TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+        --multirun --config-name=train_gnn_kbqa
+        +sweep=kbqa_gnn
+        dataset=${item}
+        training.hallucination_preprocessed_dir=data/preprocessed/${item}/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      outs:
+        - data/training/kbqa_gnn/graph_text_GraphTransformer/${item}
+
+  ablation_modality_exp:
+    foreach:
+      - {dataset: PUGG, variant: full}
+      - {dataset: PUGG, variant: question_reasoning}
+      - {dataset: PUGG, variant: graph_only}
+      - {dataset: PUGG, variant: question_only}
+      - {dataset: WebQuestionsSP, variant: full}
+      - {dataset: WebQuestionsSP, variant: question_reasoning}
+      - {dataset: WebQuestionsSP, variant: graph_only}
+      - {dataset: WebQuestionsSP, variant: question_only}
+      - {dataset: ComplexWebQuestions, variant: full}
+      - {dataset: ComplexWebQuestions, variant: question_reasoning}
+      - {dataset: ComplexWebQuestions, variant: graph_only}
+      - {dataset: ComplexWebQuestions, variant: question_only}
+    do:
+      cmd: >
+        TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+        --multirun +sweep=ablation_modality_exp/${item.variant}
+        dataset=${item.dataset}
+      outs:
+        - data/training/ablation_modality_exp/${item.variant}/${item.dataset}/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+
+  selfcheck_responses:
+    foreach:
+      - WebQuestionsSP
+      - ComplexWebQuestions
+      - PUGG
+    do:
+      cmd: >
+        PYTHONPATH=. python scripts/generate_selfcheck_responses.py
+        llm=api/Llama-4-Scout-17B-16E-Instruct
+        dataset=${item}
+      outs:
+        - data/predictions/baselines/selfcheck/${item}/Llama-4-Scout-17B-16E-Instruct
+
+  selfcheck_responses_topk:
+    foreach:
+      - WebQuestionsSP_topk
+      - ComplexWebQuestions_topk
+      - PUGG_topk
+    do:
+      cmd: >
+        PYTHONPATH=. python scripts/generate_selfcheck_responses.py
+        llm=api/Llama-4-Scout-17B-16E-Instruct
+        dataset=${item}
+      outs:
+        - data/predictions/baselines/selfcheck/${item}/Llama-4-Scout-17B-16E-Instruct
+
+  refine_qa:
+    foreach:
+      - dataset: WebQuestionsSP
+        llm: api/Llama-4-Scout-17B-16E-Instruct
+        qa_method: structured_kaping
+        subdir: Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      - dataset: ComplexWebQuestions
+        llm: api/Llama-4-Scout-17B-16E-Instruct
+        qa_method: structured_kaping
+        subdir: Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      - dataset: PUGG
+        llm: api/Llama-4-Scout-17B-16E-Instruct
+        qa_method: structured_kaping
+        subdir: Llama-4-Scout-17B-16E-Instruct/structured_kaping
+    do:
+      cmd: >
+        PYTHONPATH=. python scripts/refine_qa.py
+        dataset=${item.dataset}
+        llm=${item.llm}
+        qa_method=${item.qa_method}
+      deps:
+        - data/preprocessed/${item.dataset}/${item.qa_method}/${item.subdir}
+        - data/training/new_variants_exp/graph_text_GraphTransformer/lookup/${item.dataset}/${item.qa_method}/${item.subdir}
+      outs:
+        - data/predictions/refined_qa/${item.dataset}/${item.qa_method}/${item.subdir}
+
+  baseline_llm_gpt_5_mini:
+    foreach:
+      - dataset: WebQuestionsSP
+        prompt: baseline_llm/graph_reasoning_triples
+        subdir: Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph_reasoning_triples/gpt-5-mini
+      - dataset: ComplexWebQuestions
+        prompt: baseline_llm/graph_reasoning_triples
+        subdir: Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph_reasoning_triples/gpt-5-mini
+      - dataset: PUGG
+        prompt: baseline_llm/graph_reasoning_triples
+        subdir: Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph_reasoning_triples/gpt-5-mini
+      - dataset: WebQuestionsSP
+        prompt: baseline_llm/graph
+        subdir: Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph/gpt-5-mini
+      - dataset: ComplexWebQuestions
+        prompt: baseline_llm/graph
+        subdir: Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph/gpt-5-mini
+      - dataset: PUGG
+        prompt: baseline_llm/graph
+        subdir: Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph/gpt-5-mini
+    do:
+      cmd: >
+        PYTHONPATH=. python scripts/baselines/llm.py
+        dataset=${item.dataset}
+        processed_dataset=qa_answers
+        llm=api/gpt-5-mini
+        qa_method=structured_kaping
+        qa_method.llm_name=Llama-4-Scout-17B-16E-Instruct
+        prompt=${item.prompt}
+      outs:
+        - data/predictions/baselines/llm/${item.dataset}/structured_kaping/${item.subdir}
+
+  baseline_llm_gpt_5_mini_topk:
+    foreach:
+      - dataset: WebQuestionsSP_topk
+        prompt: baseline_llm/graph_reasoning_triples
+        subdir: Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph_reasoning_triples/gpt-5-mini
+      - dataset: ComplexWebQuestions_topk
+        prompt: baseline_llm/graph_reasoning_triples
+        subdir: Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph_reasoning_triples/gpt-5-mini
+      - dataset: PUGG_topk
+        prompt: baseline_llm/graph_reasoning_triples
+        subdir: Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph_reasoning_triples/gpt-5-mini
+      - dataset: WebQuestionsSP_topk
+        prompt: baseline_llm/graph
+        subdir: Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph/gpt-5-mini
+      - dataset: ComplexWebQuestions_topk
+        prompt: baseline_llm/graph
+        subdir: Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph/gpt-5-mini
+      - dataset: PUGG_topk
+        prompt: baseline_llm/graph
+        subdir: Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph/gpt-5-mini
+    do:
+      cmd: >
+        PYTHONPATH=. python scripts/baselines/llm.py
+        dataset=${item.dataset}
+        processed_dataset=qa_answers
+        llm=api/gpt-5-mini
+        qa_method=structured_kaping
+        qa_method.llm_name=Llama-4-Scout-17B-16E-Instruct
+        prompt=${item.prompt}
+      outs:
+        - data/predictions/baselines/llm/${item.dataset}/structured_kaping/${item.subdir}
+
+  baseline_llm_gpt_5_mini_gretriever:
+    foreach:
+      - WebQuestionsSP
+      - ComplexWebQuestions
+      - PUGG
+    do:
+      cmd: >
+        PYTHONPATH=. python scripts/baselines/llm.py
+        dataset=${item}
+        processed_dataset=qa_answers
+        llm=api/gpt-5-mini
+        qa_method=gretriever
+        prompt=baseline_llm/graph
+      outs:
+        - data/predictions/baselines/llm/${item}/gretriever/llama2_7b_chat/gat_frozen_pt/graph/gpt-5-mini
+
+  baseline_llm_llama_scout_gretriever:
+    foreach:
+      - WebQuestionsSP
+      - ComplexWebQuestions
+      - PUGG
+    do:
+      cmd: >
+        PYTHONPATH=. python scripts/baselines/llm.py
+        dataset=${item}
+        processed_dataset=qa_answers
+        llm=api/Llama-4-Scout-17B-16E-Instruct
+        qa_method=gretriever
+        prompt=baseline_llm/graph
+      outs:
+        - data/predictions/baselines/llm/${item}/gretriever/llama2_7b_chat/gat_frozen_pt/graph/Llama-4-Scout-17B-16E-Instruct
+
+  baseline_llm_llama_scout_gemma_4_e4b_it:
+    foreach:
+      - dataset: WebQuestionsSP
+        prompt: baseline_llm/graph
+        subdir: gemma-4-e4b-it/structured_kaping/graph/Llama-4-Scout-17B-16E-Instruct
+      - dataset: WebQuestionsSP
+        prompt: baseline_llm/graph_reasoning
+        subdir: gemma-4-e4b-it/structured_kaping/graph_reasoning/Llama-4-Scout-17B-16E-Instruct
+      - dataset: WebQuestionsSP
+        prompt: baseline_llm/graph_reasoning_triples
+        subdir: gemma-4-e4b-it/structured_kaping/graph_reasoning_triples/Llama-4-Scout-17B-16E-Instruct
+      - dataset: ComplexWebQuestions
+        prompt: baseline_llm/graph
+        subdir: gemma-4-e4b-it/structured_kaping/graph/Llama-4-Scout-17B-16E-Instruct
+      - dataset: ComplexWebQuestions
+        prompt: baseline_llm/graph_reasoning
+        subdir: gemma-4-e4b-it/structured_kaping/graph_reasoning/Llama-4-Scout-17B-16E-Instruct
+      - dataset: ComplexWebQuestions
+        prompt: baseline_llm/graph_reasoning_triples
+        subdir: gemma-4-e4b-it/structured_kaping/graph_reasoning_triples/Llama-4-Scout-17B-16E-Instruct
+      - dataset: PUGG
+        prompt: baseline_llm/graph
+        subdir: gemma-4-e4b-it/structured_kaping/graph/Llama-4-Scout-17B-16E-Instruct
+      - dataset: PUGG
+        prompt: baseline_llm/graph_reasoning
+        subdir: gemma-4-e4b-it/structured_kaping/graph_reasoning/Llama-4-Scout-17B-16E-Instruct
+      - dataset: PUGG
+        prompt: baseline_llm/graph_reasoning_triples
+        subdir: gemma-4-e4b-it/structured_kaping/graph_reasoning_triples/Llama-4-Scout-17B-16E-Instruct
+    do:
+      cmd: >
+        PYTHONPATH=. python scripts/baselines/llm.py
+        dataset=${item.dataset}
+        processed_dataset=qa_answers
+        llm=api/Llama-4-Scout-17B-16E-Instruct
+        qa_method=structured_kaping
+        qa_method.llm_name=gemma-4-e4b-it
+        prompt=${item.prompt}
+      outs:
+        - data/predictions/baselines/llm/${item.dataset}/structured_kaping/${item.subdir}
+
+  baseline_llm_llama_scout_gpt_oss:
+    foreach:
+      - dataset: WebQuestionsSP
+        prompt: baseline_llm/graph
+        subdir: gpt-oss-20b/structured_kaping/graph/Llama-4-Scout-17B-16E-Instruct
+      - dataset: WebQuestionsSP
+        prompt: baseline_llm/graph_reasoning
+        subdir: gpt-oss-20b/structured_kaping/graph_reasoning/Llama-4-Scout-17B-16E-Instruct
+      - dataset: WebQuestionsSP
+        prompt: baseline_llm/graph_reasoning_triples
+        subdir: gpt-oss-20b/structured_kaping/graph_reasoning_triples/Llama-4-Scout-17B-16E-Instruct
+      - dataset: ComplexWebQuestions
+        prompt: baseline_llm/graph
+        subdir: gpt-oss-20b/structured_kaping/graph/Llama-4-Scout-17B-16E-Instruct
+      - dataset: ComplexWebQuestions
+        prompt: baseline_llm/graph_reasoning
+        subdir: gpt-oss-20b/structured_kaping/graph_reasoning/Llama-4-Scout-17B-16E-Instruct
+      - dataset: ComplexWebQuestions
+        prompt: baseline_llm/graph_reasoning_triples
+        subdir: gpt-oss-20b/structured_kaping/graph_reasoning_triples/Llama-4-Scout-17B-16E-Instruct
+      - dataset: PUGG
+        prompt: baseline_llm/graph
+        subdir: gpt-oss-20b/structured_kaping/graph/Llama-4-Scout-17B-16E-Instruct
+      - dataset: PUGG
+        prompt: baseline_llm/graph_reasoning
+        subdir: gpt-oss-20b/structured_kaping/graph_reasoning/Llama-4-Scout-17B-16E-Instruct
+      - dataset: PUGG
+        prompt: baseline_llm/graph_reasoning_triples
+        subdir: gpt-oss-20b/structured_kaping/graph_reasoning_triples/Llama-4-Scout-17B-16E-Instruct
+    do:
+      cmd: >
+        PYTHONPATH=. python scripts/baselines/llm.py
+        dataset=${item.dataset}
+        processed_dataset=qa_answers
+        llm=api/Llama-4-Scout-17B-16E-Instruct
+        qa_method=structured_kaping
+        qa_method.llm_name=gpt-oss-20b
+        prompt=${item.prompt}
+      outs:
+        - data/predictions/baselines/llm/${item.dataset}/structured_kaping/${item.subdir}
+
+  selfcheck_responses_gpt_oss:
+    foreach:
+      - WebQuestionsSP
+      - ComplexWebQuestions
+      - PUGG
+    do:
+      cmd: >
+        PYTHONPATH=. python scripts/generate_selfcheck_responses.py
+        llm=api/gpt-oss-20b
+        dataset=${item}
+      outs:
+        - data/predictions/baselines/selfcheck/${item}/gpt-oss-20b
+
+  selfcheck_responses_gemma_4_e4b_it:
+    foreach:
+      - WebQuestionsSP
+      - ComplexWebQuestions
+      - PUGG
+    do:
+      cmd: >
+        PYTHONPATH=. python scripts/generate_selfcheck_responses.py
+        llm=api/gemma-4-e4b-it
+        dataset=${item}
+      outs:
+        - data/predictions/baselines/selfcheck/${item}/gemma-4-e4b-it
+
+  baseline_llm_gpt_5_mini_gpt_oss:
+    foreach:
+      - dataset: WebQuestionsSP
+        prompt: baseline_llm/graph_reasoning_triples
+        subdir: gpt-oss-20b/structured_kaping/graph_reasoning_triples/gpt-5-mini
+      - dataset: ComplexWebQuestions
+        prompt: baseline_llm/graph_reasoning_triples
+        subdir: gpt-oss-20b/structured_kaping/graph_reasoning_triples/gpt-5-mini
+      - dataset: PUGG
+        prompt: baseline_llm/graph_reasoning_triples
+        subdir: gpt-oss-20b/structured_kaping/graph_reasoning_triples/gpt-5-mini
+      - dataset: WebQuestionsSP
+        prompt: baseline_llm/graph
+        subdir: gpt-oss-20b/structured_kaping/graph/gpt-5-mini
+      - dataset: ComplexWebQuestions
+        prompt: baseline_llm/graph
+        subdir: gpt-oss-20b/structured_kaping/graph/gpt-5-mini
+      - dataset: PUGG
+        prompt: baseline_llm/graph
+        subdir: gpt-oss-20b/structured_kaping/graph/gpt-5-mini
+    do:
+      cmd: >
+        PYTHONPATH=. python scripts/baselines/llm.py
+        dataset=${item.dataset}
+        processed_dataset=qa_answers
+        llm=api/gpt-5-mini
+        qa_method=structured_kaping
+        qa_method.llm_name=gpt-oss-20b
+        prompt=${item.prompt}
+      outs:
+        - data/predictions/baselines/llm/${item.dataset}/structured_kaping/${item.subdir}
+
+
+  baseline_llm_gpt_5_mini_gemma_4_e4b_it:
+    foreach:
+      - dataset: WebQuestionsSP
+        prompt: baseline_llm/graph_reasoning_triples
+        subdir: gemma-4-e4b-it/structured_kaping/graph_reasoning_triples/gpt-5-mini
+      - dataset: ComplexWebQuestions
+        prompt: baseline_llm/graph_reasoning_triples
+        subdir: gemma-4-e4b-it/structured_kaping/graph_reasoning_triples/gpt-5-mini
+      - dataset: PUGG
+        prompt: baseline_llm/graph_reasoning_triples
+        subdir: gemma-4-e4b-it/structured_kaping/graph_reasoning_triples/gpt-5-mini
+      - dataset: WebQuestionsSP
+        prompt: baseline_llm/graph
+        subdir: gemma-4-e4b-it/structured_kaping/graph/gpt-5-mini
+      - dataset: ComplexWebQuestions
+        prompt: baseline_llm/graph
+        subdir: gemma-4-e4b-it/structured_kaping/graph/gpt-5-mini
+      - dataset: PUGG
+        prompt: baseline_llm/graph
+        subdir: gemma-4-e4b-it/structured_kaping/graph/gpt-5-mini
+    do:
+      cmd: >
+        PYTHONPATH=. python scripts/baselines/llm.py
+        dataset=${item.dataset}
+        processed_dataset=qa_answers
+        llm=api/gpt-5-mini
+        qa_method=structured_kaping
+        qa_method.llm_name=gemma-4-e4b-it
+        prompt=${item.prompt}
+      outs:
+        - data/predictions/baselines/llm/${item.dataset}/structured_kaping/${item.subdir}

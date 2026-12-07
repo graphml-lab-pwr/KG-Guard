@@ -1,0 +1,41 @@
+defaults:
+  - dataset: ???
+  - model: graph_text/graph_transformer
+  - _self_
+
+task: kbqa
+
+preprocessed_dir: data/preprocessed_kbqa/${dataset.name}/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+
+model:
+  graph_model:
+    question_marking_strategy: lookup
+    answer_marking_strategy: none
+    reasoning_triples_marking_strategy: none
+    question_node: question_entity_nodes__learnable
+    hidden_channels: 256
+    out_channels: 256
+
+training:
+  max_epochs: 300
+  batch_size: 32
+  learning_rate: 0.001
+  weight_decay: 1e-4
+  num_workers: 3
+  log_every_n_steps: 10
+  seed: 1
+  early_stopping_patience: 50
+  min_val_size: 500
+  val_sampling_seed: 17
+  use_pos_weight: false
+  test_eval_on_answer_mask: true
+  hallucination_preprocessed_dir: null
+
+wandb:
+  project: llm-kbqa-hallucinations-kbqa
+  name: null
+  tags:
+    - gnn
+    - kbqa
+    - ${model.name}
+    - ${dataset.name}

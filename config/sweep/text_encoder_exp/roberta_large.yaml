@@ -1,0 +1,13 @@
+# @package _global_
+
+defaults:
+  - override /model: text_encoder/roberta_large
+  - _self_
+
+hydra:
+  sweep:
+    dir: data/training_text_encoder/${model.name}/${dataset.name}/${qa_method.name}/${qa_method.output_subdir}
+    subdir: seed_${training.seed}
+  sweeper:
+    params:
+      training.seed: 1, 2, 3

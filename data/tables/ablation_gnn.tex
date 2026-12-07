@@ -1,0 +1,15 @@
+\begin{table}
+\caption{GNN ablation study (test F1 macro, \%). $\Delta$ = difference vs \textit{lookup (full)} in pp.}
+\label{tab:ablation_gnn}
+\begin{tabular}{llllllll}
+\toprule
+ & WQSP & $\Delta$WQSP & CWQ & $\Delta$CWQ & PUGG & $\Delta$PUGG & $\Delta$avg \\
+Variant &  &  &  &  &  &  &  \\
+\midrule
+lookup (full) & \textbf{82.0 ± 0.7} & +0.0 & 87.4 ± 0.2 & +0.0 & \textbf{84.3 ± 1.0} & +0.0 & +0.0 \\
+no node marking & 80.1 ± 0.9 & -1.9 & \textbf{87.9 ± 0.3} & +0.5 & 83.4 ± 1.3 & -0.9 & -0.8 \\
+no question node & 81.6 ± 0.2 & -0.5 & 86.6 ± 1.0 & -0.8 & 83.9 ± 0.4 & -0.4 & -0.5 \\
+no node marking no question node & 77.8 ± 0.9 & -4.2 & 86.5 ± 0.5 & -0.9 & 82.7 ± 0.8 & -1.6 & -2.2 \\
+\bottomrule
+\end{tabular}
+\end{table}

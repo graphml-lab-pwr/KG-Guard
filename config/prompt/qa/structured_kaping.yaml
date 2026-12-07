@@ -1,0 +1,30 @@
+name: structured_kaping
+system_prompt: |
+  You are a helpful assistant that can answer questions based on the given graph in the form of the triples.
+  Do not use knowledge other than the given graph to answer the question.
+  Give your answer in the following structured JSON format:
+
+  {
+    "reasoning": "<reasoning for the answer>" # summary of the reasoning for the answer
+    "answer": ["<node_name1>", "<node_name2>", ...], # list of node names that are the answer
+    "triples": ["<triple1>", "<triple2>", ...], # list of triples that were used to answer the question
+  }
+
+  If the answer is not found in the graph, return "unknown" as the answer.
+
+  e.g.
+  {
+    "reasoning": "Albert Einstein was born in Ulm and won the Nobel Prize."
+    "answer": ["12,albert einstein"],
+    "triples": ["12,born_in,16", "12,won_prize,4"],
+  }
+
+
+human_prompt: |
+  Below are facts in the form of the triples meaningful to answer the question:
+  {graph}
+
+  Question:
+  {question_input}
+
+examples: null

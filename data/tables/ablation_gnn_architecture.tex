@@ -1,0 +1,15 @@
+\begin{table}
+\caption{GNN architecture ablation (F1, \%). Best in bold, second best underlined.}
+\label{tab:ablation_gnn_architecture}
+\begin{tabular}{lllll}
+\toprule
+Variant & WQSP & CWQ & PUGG & Avg Rank \\
+\midrule
+GraphTransformer & \textbf{82.0 ± 0.7} & \textbf{87.4 ± 0.2} & \textbf{84.3 ± 1.0} & 1.0 \\
+GINE & \underline{81.2 ± 0.3} & \underline{87.1 ± 0.3} & 83.1 ± 1.0 & 2.7 \\
+GraphSAGE & 79.2 ± 0.7 & 86.5 ± 0.2 & 83.6 ± 0.5 & 3.3 \\
+GAT & 79.8 ± 1.2 & 86.3 ± 0.7 & 82.7 ± 2.7 & 4.0 \\
+GCN & 75.2 ± 1.3 & 84.9 ± 0.7 & \underline{83.7 ± 0.7} & 4.0 \\
+\bottomrule
+\end{tabular}
+\end{table}

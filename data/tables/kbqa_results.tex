@@ -1,0 +1,20 @@
+\begin{table}
+\caption{Results of the KBQA model compared our method.}
+\label{tab:kbqa_results}
+\begin{tabular}{lllllll}
+\toprule
+ &  & F1 & Prec & Rec & Acc & AUPRC \\
+dataset & task &  &  &  &  &  \\
+\midrule
+\multirow[t]{2}{*}{CWQ} & standard & \textbf{87.4 ± 0.2} & 85.8 ± 0.2 & \textbf{90.2 ± 0.5} & \textbf{83.5 ± 0.2} & \textbf{94.2 ± 0.3} \\
+ & kbqa & 81.7 ± 0.7 & \textbf{88.1 ± 0.2} & 77.7 ± 1.0 & 78.8 ± 0.5 & 92.5 ± 0.1 \\
+\cline{1-7}
+\multirow[t]{2}{*}{PUGG} & standard & \textbf{84.3 ± 1.0} & 78.1 ± 3.4 & \textbf{93.5 ± 4.8} & \textbf{78.8 ± 1.9} & \textbf{90.0 ± 0.6} \\
+ & kbqa & 71.3 ± 5.7 & \textbf{84.1 ± 2.0} & 65.3 ± 9.3 & 69.8 ± 3.7 & 85.4 ± 0.2 \\
+\cline{1-7}
+\multirow[t]{2}{*}{WebQSP} & standard & \textbf{82.0 ± 0.7} & \textbf{84.9 ± 2.2} & 81.3 ± 2.9 & \textbf{85.9 ± 0.1} & \textbf{91.4 ± 0.1} \\
+ & kbqa & 81.4 ± 0.9 & 81.6 ± 1.9 & \textbf{83.2 ± 1.0} & 85.1 ± 0.8 & 90.6 ± 0.2 \\
+\cline{1-7}
+\bottomrule
+\end{tabular}
+\end{table}

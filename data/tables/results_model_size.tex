@@ -1,0 +1,19 @@
+\begin{table}
+\label{tab:model_size}
+\begin{tabular}{lllrll}
+\toprule
+Method & Encoder & Detector & LLM calls & Total & $\times$ ours \\
+\midrule
+GraphTransformer (ours) & RoBERTa-L & 2.52M & 0 & 358M & — \\
+GraphTransformer (ours) & mmlw-RoBERTa-L & 2.52M & 0 & 437M & — \\
+GINE (ours) & RoBERTa-L & 2.47M & 0 & 358M & — \\
+GINE (ours) & mmlw-RoBERTa-L & 2.47M & 0 & 437M & — \\
+GAT (ours) & RoBERTa-L & 1.51M & 0 & 357M & — \\
+GAT (ours) & mmlw-RoBERTa-L & 1.51M & 0 & 436M & — \\
+GPT-5-mini & — & — & 1 & n/a & — \\
+SelfCheck (n=10) & — & — & 10 & 109B & 305× \\
+SelfCheck (n=5) & — & — & 5 & 109B & 305× \\
+Llama-4-Scout & — & — & 1 & 109B & 305× \\
+\bottomrule
+\end{tabular}
+\end{table}

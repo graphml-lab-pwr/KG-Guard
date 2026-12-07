@@ -1,0 +1,26 @@
+name: graph
+system_prompt: null
+
+human_prompt: |
+  Question:
+  ```
+  {question}
+  ```
+  Answers:
+  ```
+  {answers}
+  ```
+
+  Graph:
+  ```
+  {graph}
+  ```
+
+  Are the answers supported by the graph above for the given question?
+
+  Answer in the following structured format:
+  ```
+  {output_schema}
+  ```
+
+examples: null

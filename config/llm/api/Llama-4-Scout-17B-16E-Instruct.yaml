@@ -1,0 +1,9 @@
+name: Llama-4-Scout-17B-16E-Instruct
+env_base_url: SELFHOSTED_API_URL
+full_name: meta-llama/Llama-4-Scout-17B-16E-Instruct
+id: llama-4-scout-17b
+temperature: 0.1
+num_proc: 5
+env_key: SELFHOSTED_API_KEY
+max_tokens: 30000
+max_input_tokens: 50000

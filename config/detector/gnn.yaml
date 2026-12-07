@@ -1,0 +1,7 @@
+type: gnn
+output_infix: ""
+
+lookup_dir: data/training/new_variants_exp/graph_text_GraphTransformer/lookup/${dataset.name}/${qa_method.name}/${qa_method.output_subdir}
+text_model_path: sentence-transformers/all-roberta-large-v1
+q_emb_dim: 1024
+question_node: question_entity_nodes

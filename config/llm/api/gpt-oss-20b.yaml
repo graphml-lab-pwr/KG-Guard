@@ -1,0 +1,9 @@
+name: gpt-oss-20b
+env_base_url: SELFHOSTED_API_URL
+full_name: openai/gpt-oss-20b
+id: openai/gpt-oss-20b
+temperature: 1
+num_proc: 150
+env_key: SELFHOSTED_API_KEY
+max_tokens: 40000
+max_input_tokens: 50000

@@ -1,0 +1,29 @@
+# @package _global_
+
+defaults:
+  - override /model: graph_text/gat
+  - _self_
+
+training:
+  max_epochs: 300
+  early_stopping_patience: 50
+
+wandb:
+  project: llm-kbqa-hallucinations-new-variants
+
+model:
+  graph_model:
+    hidden_channels: 256
+    out_channels: 256
+
+hydra:
+  sweep:
+    dir: data/training/new_variants_exp/${model.name}/lookup/${dataset.name}/${qa_method.name}/${qa_method.output_subdir}
+    subdir: seed_${training.seed}
+  sweeper:
+    params:
+      training.seed: 1, 2, 3
+      model.graph_model.question_marking_strategy: lookup
+      model.graph_model.answer_marking_strategy: lookup
+      model.graph_model.reasoning_triples_marking_strategy: none
+      model.graph_model.question_node: question_entity_nodes__learnable

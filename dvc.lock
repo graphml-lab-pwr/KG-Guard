@@ -1,0 +1,2617 @@
+schema: '2.0'
+stages:
+  process_datasets@WebQuestionsSP:
+    cmd: "PYTHONPATH=. python scripts/process_datasets.py --dataset-name WebQuestionsSP\n"
+    outs:
+    - path: data/datasets/WebQuestionsSP
+      hash: md5
+      md5: 8c49f5937e2a3c1ebccb1d9829b6bd7b.dir
+      size: 8823387921
+      nfiles: 29
+  process_datasets@ComplexWebQuestions:
+    cmd: "PYTHONPATH=. python scripts/process_datasets.py --dataset-name ComplexWebQuestions\n"
+    outs:
+    - path: data/datasets/ComplexWebQuestions
+      hash: md5
+      md5: c4602200902dba0ce25287d5edee514b.dir
+      size: 27754869609
+      nfiles: 48
+  predict_qa@1:
+    cmd: "PYTHONPATH=. python scripts/predict_qa.py dataset=ComplexWebQuestions llm=api/Llama-4-Scout-17B-16E-Instruct
+      qa_method=structured_kaping\n"
+    outs:
+    - path: 
+        data/predictions/qa_answers/ComplexWebQuestions/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: be7f70f9da4b13b4dcb25eb629cd0775.dir
+      size: 23304097
+      nfiles: 10
+  predict_qa@0:
+    cmd: "PYTHONPATH=. python scripts/predict_qa.py dataset=WebQuestionsSP llm=api/Llama-4-Scout-17B-16E-Instruct
+      qa_method=structured_kaping\n"
+    outs:
+    - path: 
+        data/predictions/qa_answers/WebQuestionsSP/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 914e328b6ac0a35ae38e2181d43a359a.dir
+      size: 3007041
+      nfiles: 10
+  baseline_llm_llama_scout@0:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=WebQuestionsSP processed_dataset=qa_answers
+      llm=api/Llama-4-Scout-17B-16E-Instruct qa_method=structured_kaping qa_method.llm_name=Llama-4-Scout-17B-16E-Instruct
+      prompt=baseline_llm/graph\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/WebQuestionsSP/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: 3cedd3dae2bc1c0cb20ab422c113e10f.dir
+      size: 67638
+      nfiles: 10
+  baseline_llm_llama_scout@2:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=WebQuestionsSP processed_dataset=qa_answers
+      llm=api/Llama-4-Scout-17B-16E-Instruct qa_method=structured_kaping qa_method.llm_name=Llama-4-Scout-17B-16E-Instruct
+      prompt=baseline_llm/graph_reasoning_triples\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/WebQuestionsSP/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph_reasoning_triples/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: b9b4631021b336416649b5afb11bdede.dir
+      size: 67638
+      nfiles: 10
+  baseline_llm_llama_scout@4:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=ComplexWebQuestions
+      processed_dataset=qa_answers llm=api/Llama-4-Scout-17B-16E-Instruct qa_method=structured_kaping
+      qa_method.llm_name=Llama-4-Scout-17B-16E-Instruct prompt=baseline_llm/graph_reasoning\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/ComplexWebQuestions/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph_reasoning/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: 4af0a16718dba65873f54d50187c0be6.dir
+      size: 242318
+      nfiles: 10
+  baseline_llm_llama_scout@1:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=WebQuestionsSP processed_dataset=qa_answers
+      llm=api/Llama-4-Scout-17B-16E-Instruct qa_method=structured_kaping qa_method.llm_name=Llama-4-Scout-17B-16E-Instruct
+      prompt=baseline_llm/graph_reasoning\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/WebQuestionsSP/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph_reasoning/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: ef6eea4ae623d8bca577cec761f4c922.dir
+      size: 67638
+      nfiles: 10
+  baseline_llm_llama_scout@5:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=ComplexWebQuestions
+      processed_dataset=qa_answers llm=api/Llama-4-Scout-17B-16E-Instruct qa_method=structured_kaping
+      qa_method.llm_name=Llama-4-Scout-17B-16E-Instruct prompt=baseline_llm/graph_reasoning_triples\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/ComplexWebQuestions/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph_reasoning_triples/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: 60ae79d034d1fce3fe1799e91a4bc33d.dir
+      size: 242318
+      nfiles: 10
+  baseline_llm_llama_scout@3:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=ComplexWebQuestions
+      processed_dataset=qa_answers llm=api/Llama-4-Scout-17B-16E-Instruct qa_method=structured_kaping
+      qa_method.llm_name=Llama-4-Scout-17B-16E-Instruct prompt=baseline_llm/graph\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/ComplexWebQuestions/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: f9baa4d502604531840f71993d3363f1.dir
+      size: 242318
+      nfiles: 10
+  preprocess_gnn@WebQuestionsSP:
+    cmd: "PYTHONPATH=. python scripts/method/preprocess_gnn.py dataset=WebQuestionsSP\n"
+    outs:
+    - path: 
+        data/preprocessed/WebQuestionsSP/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 4448a683f7c33feb03118fc8b776b8ed.dir
+      size: 685678722
+      nfiles: 1
+  preprocess_gnn@ComplexWebQuestions:
+    cmd: "PYTHONPATH=. python scripts/method/preprocess_gnn.py dataset=ComplexWebQuestions\n"
+    outs:
+    - path: 
+        data/preprocessed/ComplexWebQuestions/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 68792fa91d12ee7d810bc05610bba2d7.dir
+      size: 5152179215
+      nfiles: 1
+  process_datasets@PUGG:
+    cmd: "PYTHONPATH=. python scripts/process_datasets.py --dataset-name PUGG\n"
+    outs:
+    - path: data/datasets/PUGG
+      hash: md5
+      md5: 629771b37b0f2b400109c258f8db73c5.dir
+      size: 7020147696
+      nfiles: 29
+  new_variants_exp@1:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=new_variants_exp/graph_text_GraphTransformer_lookup dataset=WebQuestionsSP\n"
+    outs:
+    - path: 
+        data/training/new_variants_exp/graph_text_GraphTransformer/lookup/WebQuestionsSP/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 812d865e078d095bd95465e66d7314f2.dir
+      size: 91108341
+      nfiles: 22
+  new_variants_exp@4:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=new_variants_exp/graph_text_GAT_lookup dataset=WebQuestionsSP\n"
+    outs:
+    - path: 
+        data/training/new_variants_exp/graph_text_GAT/lookup/WebQuestionsSP/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: df64624462beca9637e69fcb50da1c50.dir
+      size: 54562375
+      nfiles: 22
+  new_variants_exp@0:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=new_variants_exp/graph_text_GraphTransformer_lookup dataset=PUGG\n"
+    outs:
+    - path: 
+        data/training/new_variants_exp/graph_text_GraphTransformer/lookup/PUGG/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 2317528c6e62cd3a10ee0d72abac0563.dir
+      size: 91039914
+      nfiles: 22
+  new_variants_exp@5:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=new_variants_exp/graph_text_GAT_lookup dataset=ComplexWebQuestions\n"
+    outs:
+    - path: 
+        data/training/new_variants_exp/graph_text_GAT/lookup/ComplexWebQuestions/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 08d799828aa4f2ed6760c21cf05028df.dir
+      size: 54614356
+      nfiles: 22
+  new_variants_exp@3:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=new_variants_exp/graph_text_GAT_lookup dataset=PUGG\n"
+    outs:
+    - path: 
+        data/training/new_variants_exp/graph_text_GAT/lookup/PUGG/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: ccede6085dd151ab4750765c108d2e01.dir
+      size: 54493950
+      nfiles: 22
+  new_variants_exp@2:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=new_variants_exp/graph_text_GraphTransformer_lookup dataset=ComplexWebQuestions\n"
+    outs:
+    - path: 
+        data/training/new_variants_exp/graph_text_GraphTransformer/lookup/ComplexWebQuestions/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: c1380f5f0fbac1a2f2de877a6866aea1.dir
+      size: 91160318
+      nfiles: 22
+  new_variants_exp@7:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=new_variants_exp/graph_text_GINE_lookup dataset=WebQuestionsSP\n"
+    outs:
+    - path: 
+        data/training/new_variants_exp/graph_text_GINE/lookup/WebQuestionsSP/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 2826290292feb92bd92aad6f99823d55.dir
+      size: 89122341
+      nfiles: 22
+  new_variants_exp@6:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=new_variants_exp/graph_text_GINE_lookup dataset=PUGG\n"
+    outs:
+    - path: 
+        data/training/new_variants_exp/graph_text_GINE/lookup/PUGG/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 0353640103d5d1367ef37b8e72112912.dir
+      size: 89053882
+      nfiles: 22
+  new_variants_exp@8:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=new_variants_exp/graph_text_GINE_lookup dataset=ComplexWebQuestions\n"
+    outs:
+    - path: 
+        data/training/new_variants_exp/graph_text_GINE/lookup/ComplexWebQuestions/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 912f8aee57f964d674f0434818247785.dir
+      size: 89174324
+      nfiles: 22
+  predict_qa@2:
+    cmd: "PYTHONPATH=. python scripts/predict_qa.py dataset=PUGG llm=api/Llama-4-Scout-17B-16E-Instruct
+      qa_method=structured_kaping\n"
+    outs:
+    - path: 
+        data/predictions/qa_answers/PUGG/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: d9b38306a69d8416cd57246b6d2fc118.dir
+      size: 2895745
+      nfiles: 10
+  preprocess_gnn@PUGG:
+    cmd: "PYTHONPATH=. python scripts/method/preprocess_gnn.py dataset=PUGG\n"
+    outs:
+    - path: 
+        data/preprocessed/PUGG/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 5eaabe3ea8b4847a82812f4b0e8a6318.dir
+      size: 4585932394
+      nfiles: 1
+  baseline_llm_llama_scout@7:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=PUGG processed_dataset=qa_answers
+      llm=api/Llama-4-Scout-17B-16E-Instruct qa_method=structured_kaping qa_method.llm_name=Llama-4-Scout-17B-16E-Instruct
+      prompt=baseline_llm/graph_reasoning\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/PUGG/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph_reasoning/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: ed93996fd206a76f244f61710480aedf.dir
+      size: 48982
+      nfiles: 10
+  baseline_llm_llama_scout@8:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=PUGG processed_dataset=qa_answers
+      llm=api/Llama-4-Scout-17B-16E-Instruct qa_method=structured_kaping qa_method.llm_name=Llama-4-Scout-17B-16E-Instruct
+      prompt=baseline_llm/graph_reasoning_triples\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/PUGG/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph_reasoning_triples/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: ba051d37e52d70029d13912d45aac927.dir
+      size: 48982
+      nfiles: 10
+  baseline_llm_llama_scout@6:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=PUGG processed_dataset=qa_answers
+      llm=api/Llama-4-Scout-17B-16E-Instruct qa_method=structured_kaping qa_method.llm_name=Llama-4-Scout-17B-16E-Instruct
+      prompt=baseline_llm/graph\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/PUGG/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: 8e78bbf0a3971aea7d33e3f3338fa472.dir
+      size: 48982
+      nfiles: 10
+  selfcheck_responses@PUGG:
+    cmd: "PYTHONPATH=. python scripts/generate_selfcheck_responses.py llm=api/Llama-4-Scout-17B-16E-Instruct
+      dataset=PUGG\n"
+    outs:
+    - path: data/predictions/baselines/selfcheck/PUGG/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: 4b4b46ad865dbce5b89a5ee20f8239aa.dir
+      size: 10706881
+      nfiles: 7
+  selfcheck_responses@WebQuestionsSP:
+    cmd: "PYTHONPATH=. python scripts/generate_selfcheck_responses.py llm=api/Llama-4-Scout-17B-16E-Instruct
+      dataset=WebQuestionsSP\n"
+    outs:
+    - path: 
+        data/predictions/baselines/selfcheck/WebQuestionsSP/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: 8f9e1bd4105185512cfa3c5d8f8d4094.dir
+      size: 14151856
+      nfiles: 10
+  selfcheck_responses@ComplexWebQuestions:
+    cmd: "PYTHONPATH=. python scripts/generate_selfcheck_responses.py llm=api/Llama-4-Scout-17B-16E-Instruct
+      dataset=ComplexWebQuestions\n"
+    outs:
+    - path: 
+        data/predictions/baselines/selfcheck/ComplexWebQuestions/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: 548522c6a9615c9dd26983331828921d.dir
+      size: 29508569
+      nfiles: 7
+  ablation_exp_gnn@3:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=ablation_exp/lookup__no_node_marking dataset=WebQuestionsSP\n"
+    outs:
+    - path: 
+        data/training/ablation_exp/graph_text_GraphTransformer/no_node_marking/WebQuestionsSP/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 1b063434a95b5c81b9d06f89d1f2de16.dir
+      size: 89993354
+      nfiles: 22
+  ablation_exp_gnn@0:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=ablation_exp/lookup__no_node_marking dataset=PUGG\n"
+    outs:
+    - path: 
+        data/training/ablation_exp/graph_text_GraphTransformer/no_node_marking/PUGG/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: db3b60d27de8c69b97ebc7348f1682a0.dir
+      size: 89924929
+      nfiles: 22
+  ablation_exp_gnn@1:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=ablation_exp/lookup__no_question_node dataset=PUGG\n"
+    outs:
+    - path: 
+        data/training/ablation_exp/graph_text_GraphTransformer/no_question_node/PUGG/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: d4e83fc98b62f6b0017928f73db9693f.dir
+      size: 91291891
+      nfiles: 22
+  ablation_exp_gnn@2:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=ablation_exp/lookup__no_node_marking_no_question_node dataset=PUGG\n"
+    outs:
+    - path: 
+        data/training/ablation_exp/graph_text_GraphTransformer/no_node_marking_no_question_node/PUGG/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 20ce6ab2086d0aa23a9286a592fa292d.dir
+      size: 89434104
+      nfiles: 22
+  ablation_exp_gnn@5:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=ablation_exp/lookup__no_node_marking_no_question_node dataset=WebQuestionsSP\n"
+    outs:
+    - path: 
+        data/training/ablation_exp/graph_text_GraphTransformer/no_node_marking_no_question_node/WebQuestionsSP/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 0a26b337aef7062fd5d019c4bd733112.dir
+      size: 89502690
+      nfiles: 22
+  ablation_exp_gnn@4:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=ablation_exp/lookup__no_question_node dataset=WebQuestionsSP\n"
+    outs:
+    - path: 
+        data/training/ablation_exp/graph_text_GraphTransformer/no_question_node/WebQuestionsSP/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: ae087bf9afdc451531c15d026b3c1a11.dir
+      size: 91360320
+      nfiles: 22
+  ablation_exp_gnn@7:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=ablation_exp/lookup__no_question_node dataset=ComplexWebQuestions\n"
+    outs:
+    - path: 
+        data/training/ablation_exp/graph_text_GraphTransformer/no_question_node/ComplexWebQuestions/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 2d750004aea4d5b1269c3a35e34df867.dir
+      size: 91412169
+      nfiles: 22
+  ablation_exp_gnn@8:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=ablation_exp/lookup__no_node_marking_no_question_node dataset=ComplexWebQuestions\n"
+    outs:
+    - path: 
+        data/training/ablation_exp/graph_text_GraphTransformer/no_node_marking_no_question_node/ComplexWebQuestions/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 4d9e508d8bfd0046596359a1755d34d1.dir
+      size: 89554543
+      nfiles: 22
+  ablation_modality_exp@1:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=ablation_modality_exp/question_reasoning dataset=PUGG\n"
+    outs:
+    - path: 
+        data/training/ablation_modality_exp/question_reasoning/PUGG/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 31d16e3d954701b667687868fa3843f3.dir
+      size: 37021675
+      nfiles: 22
+  ablation_modality_exp@4:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=ablation_modality_exp/full dataset=WebQuestionsSP\n"
+    outs:
+    - path: 
+        data/training/ablation_modality_exp/full/WebQuestionsSP/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 8f020b2c9fa1d9a735f294f1d31a452c.dir
+      size: 91103935
+      nfiles: 22
+  ablation_modality_exp@0:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=ablation_modality_exp/full dataset=PUGG\n"
+    outs:
+    - path: 
+        data/training/ablation_modality_exp/full/PUGG/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 833e20a801c67a9ef246313c1ee6fad9.dir
+      size: 91035313
+      nfiles: 22
+  ablation_modality_exp@2:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=ablation_modality_exp/graph_only dataset=PUGG\n"
+    outs:
+    - path: 
+        data/training/ablation_modality_exp/graph_only/PUGG/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: a78f0b5802bb151a4b7ae7bb057e2890.dir
+      size: 67952308
+      nfiles: 22
+  ablation_modality_exp@3:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=ablation_modality_exp/question_only dataset=PUGG\n"
+    outs:
+    - path: 
+        data/training/ablation_modality_exp/question_only/PUGG/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: dfeee0877d2236467201323762807302.dir
+      size: 18589454
+      nfiles: 22
+  ablation_modality_exp@8:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=ablation_modality_exp/full dataset=ComplexWebQuestions\n"
+    outs:
+    - path: 
+        data/training/ablation_modality_exp/full/ComplexWebQuestions/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: af661c39b3e05d4924426bff8a0e9f24.dir
+      size: 91155719
+      nfiles: 22
+  ablation_modality_exp@7:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=ablation_modality_exp/question_only dataset=WebQuestionsSP\n"
+    outs:
+    - path: 
+        data/training/ablation_modality_exp/question_only/WebQuestionsSP/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 70331b7d2b8034e36a8dce9ac6ccb008.dir
+      size: 18658129
+      nfiles: 22
+  ablation_modality_exp@5:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=ablation_modality_exp/question_reasoning dataset=WebQuestionsSP\n"
+    outs:
+    - path: 
+        data/training/ablation_modality_exp/question_reasoning/WebQuestionsSP/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 5c983127e22dfe6f0492d946b9267101.dir
+      size: 37090314
+      nfiles: 22
+  ablation_exp_gnn@6:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=ablation_exp/lookup__no_node_marking dataset=ComplexWebQuestions\n"
+    outs:
+    - path: 
+        data/training/ablation_exp/graph_text_GraphTransformer/no_node_marking/ComplexWebQuestions/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: f3565f627a95c86f2a19abd519179f72.dir
+      size: 90045328
+      nfiles: 22
+  ablation_modality_exp@6:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=ablation_modality_exp/graph_only dataset=WebQuestionsSP\n"
+    outs:
+    - path: 
+        data/training/ablation_modality_exp/graph_only/WebQuestionsSP/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 64e8bdf28058f6d7fb42fe11f68de9a7.dir
+      size: 68020929
+      nfiles: 22
+  ablation_modality_exp@9:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=ablation_modality_exp/question_reasoning dataset=ComplexWebQuestions\n"
+    outs:
+    - path: 
+        data/training/ablation_modality_exp/question_reasoning/ComplexWebQuestions/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 6812bde6220f4ced08845d3396a68621.dir
+      size: 37142101
+      nfiles: 22
+  ablation_modality_exp@11:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=ablation_modality_exp/question_only dataset=ComplexWebQuestions\n"
+    outs:
+    - path: 
+        data/training/ablation_modality_exp/question_only/ComplexWebQuestions/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 3247679d5a9e972030fbad794c5e83a5.dir
+      size: 18709912
+      nfiles: 22
+  ablation_modality_exp@10:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=ablation_modality_exp/graph_only dataset=ComplexWebQuestions\n"
+    outs:
+    - path: 
+        data/training/ablation_modality_exp/graph_only/ComplexWebQuestions/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: e0ac36390bedebd7bea5e5cf2685cf32.dir
+      size: 68072718
+      nfiles: 22
+  preprocess_gnn_kbqa@WebQuestionsSP:
+    cmd: "PYTHONPATH=. python scripts/method/preprocess_gnn_kbqa.py dataset=WebQuestionsSP\n"
+    outs:
+    - path: 
+        data/preprocessed_kbqa/WebQuestionsSP/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 4974b16a4c464647e150a1f8c33e0594.dir
+      size: 683870914
+      nfiles: 1
+  preprocess_gnn_kbqa@PUGG:
+    cmd: "PYTHONPATH=. python scripts/method/preprocess_gnn_kbqa.py dataset=PUGG\n"
+    outs:
+    - path: 
+        data/preprocessed_kbqa/PUGG/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: dc3641ae8a9b55792827f3c45977976b.dir
+      size: 4583703850
+      nfiles: 1
+  preprocess_gnn_kbqa@ComplexWebQuestions:
+    cmd: "PYTHONPATH=. python scripts/method/preprocess_gnn_kbqa.py dataset=ComplexWebQuestions\n"
+    outs:
+    - path: 
+        data/preprocessed_kbqa/ComplexWebQuestions/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 78c1a956f73ef6e18c478f5a06794eb1.dir
+      size: 5134749455
+      nfiles: 1
+  refine_qa@0:
+    cmd: "PYTHONPATH=. python scripts/refine_qa.py dataset=WebQuestionsSP llm=api/Llama-4-Scout-17B-16E-Instruct
+      qa_method=structured_kaping\n"
+    deps:
+    - path: 
+        data/preprocessed/WebQuestionsSP/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 4448a683f7c33feb03118fc8b776b8ed.dir
+      size: 685678722
+      nfiles: 1
+    - path: 
+        data/training/new_variants_exp/graph_text_GraphTransformer/lookup/WebQuestionsSP/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 812d865e078d095bd95465e66d7314f2.dir
+      size: 91108341
+      nfiles: 22
+    outs:
+    - path: 
+        data/predictions/refined_qa/WebQuestionsSP/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 56ac4711c63094d56754f993fba30d46.dir
+      size: 6784932
+      nfiles: 4
+  kbqa_exp_sampling@PUGG:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun --config-name=train_gnn_kbqa +sweep=kbqa_gnn dataset=PUGG training.hallucination_preprocessed_dir=data/preprocessed/PUGG/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping\n"
+    outs:
+    - path: data/training/kbqa_gnn/graph_text_GraphTransformer/PUGG
+      hash: md5
+      md5: f13865894c94212c1a18730a596aeb22.dir
+      size: 91179536
+      nfiles: 22
+  kbqa_exp_sampling@WebQuestionsSP:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun --config-name=train_gnn_kbqa +sweep=kbqa_gnn dataset=WebQuestionsSP
+      training.hallucination_preprocessed_dir=data/preprocessed/WebQuestionsSP/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping\n"
+    outs:
+    - path: data/training/kbqa_gnn/graph_text_GraphTransformer/WebQuestionsSP
+      hash: md5
+      md5: 4f38b5dcb280e78fcd3a151e16f7aac0.dir
+      size: 90412826
+      nfiles: 22
+  kbqa_exp_sampling@ComplexWebQuestions:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun --config-name=train_gnn_kbqa +sweep=kbqa_gnn dataset=ComplexWebQuestions
+      training.hallucination_preprocessed_dir=data/preprocessed/ComplexWebQuestions/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping\n"
+    outs:
+    - path: data/training/kbqa_gnn/graph_text_GraphTransformer/ComplexWebQuestions
+      hash: md5
+      md5: bef82030d97c61a961e77985ed2c4f12.dir
+      size: 91412303
+      nfiles: 22
+  refine_qa@1:
+    cmd: "PYTHONPATH=. python scripts/refine_qa.py dataset=ComplexWebQuestions llm=api/Llama-4-Scout-17B-16E-Instruct
+      qa_method=structured_kaping\n"
+    deps:
+    - path: 
+        data/preprocessed/ComplexWebQuestions/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 68792fa91d12ee7d810bc05610bba2d7.dir
+      size: 5152179215
+      nfiles: 1
+    - path: 
+        data/training/new_variants_exp/graph_text_GraphTransformer/lookup/ComplexWebQuestions/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: c1380f5f0fbac1a2f2de877a6866aea1.dir
+      size: 91160318
+      nfiles: 22
+    outs:
+    - path: 
+        data/predictions/refined_qa/ComplexWebQuestions/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 369061761ab4955553928966a80b62ae.dir
+      size: 14585068
+      nfiles: 4
+  refine_qa@2:
+    cmd: "PYTHONPATH=. python scripts/refine_qa.py dataset=PUGG llm=api/Llama-4-Scout-17B-16E-Instruct
+      qa_method=structured_kaping\n"
+    deps:
+    - path: 
+        data/preprocessed/PUGG/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 5eaabe3ea8b4847a82812f4b0e8a6318.dir
+      size: 4585932394
+      nfiles: 1
+    - path: 
+        data/training/new_variants_exp/graph_text_GraphTransformer/lookup/PUGG/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 2317528c6e62cd3a10ee0d72abac0563.dir
+      size: 91039914
+      nfiles: 22
+    outs:
+    - path: 
+        data/predictions/refined_qa/PUGG/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 94d26547f18ca1087e0d492efc0b8b17.dir
+      size: 5173156
+      nfiles: 4
+  baseline_llm_gpt_5_mini@0:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=WebQuestionsSP processed_dataset=qa_answers
+      llm=api/gpt-5-mini qa_method=structured_kaping qa_method.llm_name=Llama-4-Scout-17B-16E-Instruct
+      prompt=baseline_llm/graph_reasoning_triples\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/WebQuestionsSP/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph_reasoning_triples/gpt-5-mini
+      hash: md5
+      md5: 05b24d3fa5ef565e668d0dfe7cd390e5.dir
+      size: 67638
+      nfiles: 10
+  baseline_llm_gpt_5_mini@2:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=PUGG processed_dataset=qa_answers
+      llm=api/gpt-5-mini qa_method=structured_kaping qa_method.llm_name=Llama-4-Scout-17B-16E-Instruct
+      prompt=baseline_llm/graph_reasoning_triples\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/PUGG/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph_reasoning_triples/gpt-5-mini
+      hash: md5
+      md5: 9db3c85bac6a274d5794e56d958e172e.dir
+      size: 40315
+      nfiles: 10
+  baseline_llm_gpt_5_mini@1:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=ComplexWebQuestions
+      processed_dataset=qa_answers llm=api/gpt-5-mini qa_method=structured_kaping
+      qa_method.llm_name=Llama-4-Scout-17B-16E-Instruct prompt=baseline_llm/graph_reasoning_triples\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/ComplexWebQuestions/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph_reasoning_triples/gpt-5-mini
+      hash: md5
+      md5: 6383fa9840711ffbf72339066d5c3cb2.dir
+      size: 194171
+      nfiles: 10
+  baseline_llm_gpt_5_mini@3:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=WebQuestionsSP processed_dataset=qa_answers
+      llm=api/gpt-5-mini qa_method=structured_kaping qa_method.llm_name=Llama-4-Scout-17B-16E-Instruct
+      prompt=baseline_llm/graph\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/WebQuestionsSP/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph/gpt-5-mini
+      hash: md5
+      md5: 2f1bff7d95ad06d152a29dbec405fe81.dir
+      size: 61139
+      nfiles: 10
+  baseline_llm_gpt_5_mini@4:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=ComplexWebQuestions
+      processed_dataset=qa_answers llm=api/gpt-5-mini qa_method=structured_kaping
+      qa_method.llm_name=Llama-4-Scout-17B-16E-Instruct prompt=baseline_llm/graph\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/ComplexWebQuestions/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph/gpt-5-mini
+      hash: md5
+      md5: 7831375ee9c23f49049650e4f9521ba5.dir
+      size: 194171
+      nfiles: 10
+  baseline_llm_gpt_5_mini@5:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=PUGG processed_dataset=qa_answers
+      llm=api/gpt-5-mini qa_method=structured_kaping qa_method.llm_name=Llama-4-Scout-17B-16E-Instruct
+      prompt=baseline_llm/graph\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/PUGG/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph/gpt-5-mini
+      hash: md5
+      md5: 795924e04bbceb2e9b9926677cd252cf.dir
+      size: 40315
+      nfiles: 10
+  predict_qa@6:
+    cmd: "PYTHONPATH=. python scripts/predict_qa.py dataset=WebQuestionsSP llm=api/gpt-oss-20b
+      qa_method=structured_kaping\n"
+    outs:
+    - path: 
+        data/predictions/qa_answers/WebQuestionsSP/structured_kaping/gpt-oss-20b/structured_kaping
+      hash: md5
+      md5: f0e79f08f31f7db6d0ca9db9d6c94570.dir
+      size: 2052409
+      nfiles: 10
+  predict_qa@7:
+    cmd: "PYTHONPATH=. python scripts/predict_qa.py dataset=ComplexWebQuestions llm=api/gpt-oss-20b
+      qa_method=structured_kaping\n"
+    outs:
+    - path: 
+        data/predictions/qa_answers/ComplexWebQuestions/structured_kaping/gpt-oss-20b/structured_kaping
+      hash: md5
+      md5: b94e771afa633ac562f9258cbb9bf604.dir
+      size: 14081361
+      nfiles: 10
+  predict_qa@8:
+    cmd: "PYTHONPATH=. python scripts/predict_qa.py dataset=PUGG llm=api/gpt-oss-20b
+      qa_method=structured_kaping\n"
+    outs:
+    - path: data/predictions/qa_answers/PUGG/structured_kaping/gpt-oss-20b/structured_kaping
+      hash: md5
+      md5: e77ee7616bb94c0c1ff00d01ba4af18e.dir
+      size: 1707073
+      nfiles: 10
+  selfcheck_responses_gpt_oss@WebQuestionsSP:
+    cmd: "PYTHONPATH=. python scripts/generate_selfcheck_responses.py llm=api/gpt-oss-20b
+      dataset=WebQuestionsSP\n"
+    outs:
+    - path: data/predictions/baselines/selfcheck/WebQuestionsSP/gpt-oss-20b
+      hash: md5
+      md5: 841c03e53208051f884b936af5724e47.dir
+      size: 8818320
+      nfiles: 10
+  selfcheck_responses_gpt_oss@ComplexWebQuestions:
+    cmd: "PYTHONPATH=. python scripts/generate_selfcheck_responses.py llm=api/gpt-oss-20b
+      dataset=ComplexWebQuestions\n"
+    outs:
+    - path: data/predictions/baselines/selfcheck/ComplexWebQuestions/gpt-oss-20b
+      hash: md5
+      md5: 60f38a5d6dea8171ab988000c1309762.dir
+      size: 15835441
+      nfiles: 7
+  selfcheck_responses_gpt_oss@PUGG:
+    cmd: "PYTHONPATH=. python scripts/generate_selfcheck_responses.py llm=api/gpt-oss-20b
+      dataset=PUGG\n"
+    outs:
+    - path: data/predictions/baselines/selfcheck/PUGG/gpt-oss-20b
+      hash: md5
+      md5: 0613be515e2ecfbec942ef26314af5d8.dir
+      size: 5652993
+      nfiles: 7
+  baseline_llm_llama_scout_gpt_oss@0:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=WebQuestionsSP processed_dataset=qa_answers
+      llm=api/Llama-4-Scout-17B-16E-Instruct qa_method=structured_kaping qa_method.llm_name=gpt-oss-20b
+      prompt=baseline_llm/graph\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/WebQuestionsSP/structured_kaping/gpt-oss-20b/structured_kaping/graph/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: ba466dd62a9aaf3265a3a16d9adadba0.dir
+      size: 56739
+      nfiles: 10
+  baseline_llm_llama_scout_gpt_oss@1:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=WebQuestionsSP processed_dataset=qa_answers
+      llm=api/Llama-4-Scout-17B-16E-Instruct qa_method=structured_kaping qa_method.llm_name=gpt-oss-20b
+      prompt=baseline_llm/graph_reasoning\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/WebQuestionsSP/structured_kaping/gpt-oss-20b/structured_kaping/graph_reasoning/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: 3ae882ae3d77b48a5b206df027f9f72e.dir
+      size: 56739
+      nfiles: 10
+  baseline_llm_llama_scout_gpt_oss@2:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=WebQuestionsSP processed_dataset=qa_answers
+      llm=api/Llama-4-Scout-17B-16E-Instruct qa_method=structured_kaping qa_method.llm_name=gpt-oss-20b
+      prompt=baseline_llm/graph_reasoning_triples\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/WebQuestionsSP/structured_kaping/gpt-oss-20b/structured_kaping/graph_reasoning_triples/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: e3912e6edbd5afcab7e2d5e58905f334.dir
+      size: 56739
+      nfiles: 10
+  baseline_llm_llama_scout_gpt_oss@3:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=ComplexWebQuestions
+      processed_dataset=qa_answers llm=api/Llama-4-Scout-17B-16E-Instruct qa_method=structured_kaping
+      qa_method.llm_name=gpt-oss-20b prompt=baseline_llm/graph\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/ComplexWebQuestions/structured_kaping/gpt-oss-20b/structured_kaping/graph/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: a95d1095c59b5ec7397349422def1c04.dir
+      size: 183331
+      nfiles: 10
+  baseline_llm_llama_scout_gpt_oss@4:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=ComplexWebQuestions
+      processed_dataset=qa_answers llm=api/Llama-4-Scout-17B-16E-Instruct qa_method=structured_kaping
+      qa_method.llm_name=gpt-oss-20b prompt=baseline_llm/graph_reasoning\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/ComplexWebQuestions/structured_kaping/gpt-oss-20b/structured_kaping/graph_reasoning/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: 481261ac27ccd55e7a330c580073638b.dir
+      size: 183331
+      nfiles: 10
+  baseline_llm_llama_scout_gpt_oss@5:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=ComplexWebQuestions
+      processed_dataset=qa_answers llm=api/Llama-4-Scout-17B-16E-Instruct qa_method=structured_kaping
+      qa_method.llm_name=gpt-oss-20b prompt=baseline_llm/graph_reasoning_triples\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/ComplexWebQuestions/structured_kaping/gpt-oss-20b/structured_kaping/graph_reasoning_triples/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: a1c4020768a418a6f9c0169ac5e8b57c.dir
+      size: 183331
+      nfiles: 10
+  baseline_llm_llama_scout_gpt_oss@6:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=PUGG processed_dataset=qa_answers
+      llm=api/Llama-4-Scout-17B-16E-Instruct qa_method=structured_kaping qa_method.llm_name=gpt-oss-20b
+      prompt=baseline_llm/graph\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/PUGG/structured_kaping/gpt-oss-20b/structured_kaping/graph/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: 864ac4b7fa7a127d0b56d2bfc9280d18.dir
+      size: 37595
+      nfiles: 10
+  baseline_llm_llama_scout_gpt_oss@7:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=PUGG processed_dataset=qa_answers
+      llm=api/Llama-4-Scout-17B-16E-Instruct qa_method=structured_kaping qa_method.llm_name=gpt-oss-20b
+      prompt=baseline_llm/graph_reasoning\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/PUGG/structured_kaping/gpt-oss-20b/structured_kaping/graph_reasoning/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: c2b31cc8dd92a95ba9ef1fa0bace5af0.dir
+      size: 37595
+      nfiles: 10
+  baseline_llm_llama_scout_gpt_oss@8:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=PUGG processed_dataset=qa_answers
+      llm=api/Llama-4-Scout-17B-16E-Instruct qa_method=structured_kaping qa_method.llm_name=gpt-oss-20b
+      prompt=baseline_llm/graph_reasoning_triples\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/PUGG/structured_kaping/gpt-oss-20b/structured_kaping/graph_reasoning_triples/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: 6e46d46572e24cb3ea41cb1183933e60.dir
+      size: 37595
+      nfiles: 10
+  predict_qa@3:
+    cmd: "PYTHONPATH=. python scripts/predict_qa.py dataset=WebQuestionsSP llm=api/gemma-4-e4b-it
+      qa_method=structured_kaping\n"
+    outs:
+    - path: 
+        data/predictions/qa_answers/WebQuestionsSP/structured_kaping/gemma-4-e4b-it/structured_kaping
+      hash: md5
+      md5: 0f5cc545e1dac9a6dcc8ecb868e6689d.dir
+      size: 2861793
+      nfiles: 10
+  predict_qa@4:
+    cmd: "PYTHONPATH=. python scripts/predict_qa.py dataset=ComplexWebQuestions llm=api/gemma-4-e4b-it
+      qa_method=structured_kaping\n"
+    outs:
+    - path: 
+        data/predictions/qa_answers/ComplexWebQuestions/structured_kaping/gemma-4-e4b-it/structured_kaping
+      hash: md5
+      md5: 13c2f6307c02a8f30fbd0cf8d0518de6.dir
+      size: 24875105
+      nfiles: 10
+  predict_qa@5:
+    cmd: "PYTHONPATH=. python scripts/predict_qa.py dataset=PUGG llm=api/gemma-4-e4b-it
+      qa_method=structured_kaping\n"
+    outs:
+    - path: 
+        data/predictions/qa_answers/PUGG/structured_kaping/gemma-4-e4b-it/structured_kaping
+      hash: md5
+      md5: b159716ba08aa649a6b602d5fcdf3a6d.dir
+      size: 3092249
+      nfiles: 10
+  baseline_llm_llama_scout_gemma_4_e4b_it@0:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=WebQuestionsSP processed_dataset=qa_answers
+      llm=api/Llama-4-Scout-17B-16E-Instruct qa_method=structured_kaping qa_method.llm_name=gemma-4-e4b-it
+      prompt=baseline_llm/graph\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/WebQuestionsSP/structured_kaping/gemma-4-e4b-it/structured_kaping/graph/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: a18cd3c2efbdc3bb38a9b5940aa161cf.dir
+      size: 55891
+      nfiles: 10
+  baseline_llm_llama_scout_gemma_4_e4b_it@1:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=WebQuestionsSP processed_dataset=qa_answers
+      llm=api/Llama-4-Scout-17B-16E-Instruct qa_method=structured_kaping qa_method.llm_name=gemma-4-e4b-it
+      prompt=baseline_llm/graph_reasoning\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/WebQuestionsSP/structured_kaping/gemma-4-e4b-it/structured_kaping/graph_reasoning/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: a649a2340e41714b2dba7bce0367a8d0.dir
+      size: 55891
+      nfiles: 10
+  baseline_llm_llama_scout_gemma_4_e4b_it@2:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=WebQuestionsSP processed_dataset=qa_answers
+      llm=api/Llama-4-Scout-17B-16E-Instruct qa_method=structured_kaping qa_method.llm_name=gemma-4-e4b-it
+      prompt=baseline_llm/graph_reasoning_triples\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/WebQuestionsSP/structured_kaping/gemma-4-e4b-it/structured_kaping/graph_reasoning_triples/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: a235ec6864e346cf796f9c71767c96e6.dir
+      size: 55891
+      nfiles: 10
+  baseline_llm_llama_scout_gemma_4_e4b_it@3:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=ComplexWebQuestions
+      processed_dataset=qa_answers llm=api/Llama-4-Scout-17B-16E-Instruct qa_method=structured_kaping
+      qa_method.llm_name=gemma-4-e4b-it prompt=baseline_llm/graph\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/ComplexWebQuestions/structured_kaping/gemma-4-e4b-it/structured_kaping/graph/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: f2fc874048b76d9df9637f3f16b26e79.dir
+      size: 181211
+      nfiles: 10
+  baseline_llm_llama_scout_gemma_4_e4b_it@4:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=ComplexWebQuestions
+      processed_dataset=qa_answers llm=api/Llama-4-Scout-17B-16E-Instruct qa_method=structured_kaping
+      qa_method.llm_name=gemma-4-e4b-it prompt=baseline_llm/graph_reasoning\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/ComplexWebQuestions/structured_kaping/gemma-4-e4b-it/structured_kaping/graph_reasoning/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: bb72cceb4a22fd28a1a079c9dc52bb9c.dir
+      size: 181211
+      nfiles: 10
+  baseline_llm_llama_scout_gemma_4_e4b_it@5:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=ComplexWebQuestions
+      processed_dataset=qa_answers llm=api/Llama-4-Scout-17B-16E-Instruct qa_method=structured_kaping
+      qa_method.llm_name=gemma-4-e4b-it prompt=baseline_llm/graph_reasoning_triples\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/ComplexWebQuestions/structured_kaping/gemma-4-e4b-it/structured_kaping/graph_reasoning_triples/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: 12c78e42911bb24b7c7b7bfb1e02024a.dir
+      size: 181211
+      nfiles: 10
+  baseline_llm_llama_scout_gemma_4_e4b_it@6:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=PUGG processed_dataset=qa_answers
+      llm=api/Llama-4-Scout-17B-16E-Instruct qa_method=structured_kaping qa_method.llm_name=gemma-4-e4b-it
+      prompt=baseline_llm/graph\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/PUGG/structured_kaping/gemma-4-e4b-it/structured_kaping/graph/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: cd21dbc4a7e58bdc5ee87a369d8bf3ed.dir
+      size: 36611
+      nfiles: 10
+  baseline_llm_llama_scout_gemma_4_e4b_it@7:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=PUGG processed_dataset=qa_answers
+      llm=api/Llama-4-Scout-17B-16E-Instruct qa_method=structured_kaping qa_method.llm_name=gemma-4-e4b-it
+      prompt=baseline_llm/graph_reasoning\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/PUGG/structured_kaping/gemma-4-e4b-it/structured_kaping/graph_reasoning/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: a09309a634c58c13a76f972455b25907.dir
+      size: 36611
+      nfiles: 10
+  baseline_llm_llama_scout_gemma_4_e4b_it@8:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=PUGG processed_dataset=qa_answers
+      llm=api/Llama-4-Scout-17B-16E-Instruct qa_method=structured_kaping qa_method.llm_name=gemma-4-e4b-it
+      prompt=baseline_llm/graph_reasoning_triples\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/PUGG/structured_kaping/gemma-4-e4b-it/structured_kaping/graph_reasoning_triples/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: 121867ed28dd4ab83157766878e532cb.dir
+      size: 36611
+      nfiles: 10
+  selfcheck_responses_gemma_4_e4b_it@WebQuestionsSP:
+    cmd: "PYTHONPATH=. python scripts/generate_selfcheck_responses.py llm=api/gemma-4-e4b-it
+      dataset=WebQuestionsSP\n"
+    outs:
+    - path: data/predictions/baselines/selfcheck/WebQuestionsSP/gemma-4-e4b-it
+      hash: md5
+      md5: e8d8412f0a0639344ca8992393e797d2.dir
+      size: 12480272
+      nfiles: 10
+  selfcheck_responses_gemma_4_e4b_it@ComplexWebQuestions:
+    cmd: "PYTHONPATH=. python scripts/generate_selfcheck_responses.py llm=api/gemma-4-e4b-it
+      dataset=ComplexWebQuestions\n"
+    outs:
+    - path: data/predictions/baselines/selfcheck/ComplexWebQuestions/gemma-4-e4b-it
+      hash: md5
+      md5: e2d64db18ebf772d10d574c553ffe2a4.dir
+      size: 28063729
+      nfiles: 7
+  selfcheck_responses_gemma_4_e4b_it@PUGG:
+    cmd: "PYTHONPATH=. python scripts/generate_selfcheck_responses.py llm=api/gemma-4-e4b-it
+      dataset=PUGG\n"
+    outs:
+    - path: data/predictions/baselines/selfcheck/PUGG/gemma-4-e4b-it
+      hash: md5
+      md5: e4a54275eac943556e8a3c6f284a238a.dir
+      size: 10097553
+      nfiles: 7
+  preprocess_gnn_gemma_4_e4b_it@WebQuestionsSP:
+    cmd: "PYTHONPATH=. python scripts/method/preprocess_gnn.py dataset=WebQuestionsSP
+      llm=api/gemma-4-e4b-it\n"
+    outs:
+    - path: 
+        data/preprocessed/WebQuestionsSP/structured_kaping/gemma-4-e4b-it/structured_kaping
+      hash: md5
+      md5: ab8df823e9c87037ee8ed427762d4677.dir
+      size: 685952066
+      nfiles: 1
+  preprocess_gnn_gpt_oss@WebQuestionsSP:
+    cmd: "PYTHONPATH=. python scripts/method/preprocess_gnn.py dataset=WebQuestionsSP
+      llm=api/gpt-oss-20b\n"
+    outs:
+    - path: data/preprocessed/WebQuestionsSP/structured_kaping/gpt-oss-20b/structured_kaping
+      hash: md5
+      md5: e286d3e01f5747fd44b9272a8cfbf841.dir
+      size: 685139906
+      nfiles: 1
+  preprocess_gnn_gemma_4_e4b_it@PUGG:
+    cmd: "PYTHONPATH=. python scripts/method/preprocess_gnn.py dataset=PUGG llm=api/gemma-4-e4b-it\n"
+    outs:
+    - path: data/preprocessed/PUGG/structured_kaping/gemma-4-e4b-it/structured_kaping
+      hash: md5
+      md5: b3aed5b70bbf672d06c179c064284361.dir
+      size: 4586466410
+      nfiles: 1
+  preprocess_gnn_gemma_4_e4b_it@ComplexWebQuestions:
+    cmd: "PYTHONPATH=. python scripts/method/preprocess_gnn.py dataset=ComplexWebQuestions
+      llm=api/gemma-4-e4b-it\n"
+    outs:
+    - path: 
+        data/preprocessed/ComplexWebQuestions/structured_kaping/gemma-4-e4b-it/structured_kaping
+      hash: md5
+      md5: 0bb6fbcd30d728d07206be797ce385f6.dir
+      size: 5157000591
+      nfiles: 1
+  preprocess_gnn_gpt_oss@PUGG:
+    cmd: "PYTHONPATH=. python scripts/method/preprocess_gnn.py dataset=PUGG llm=api/gpt-oss-20b\n"
+    outs:
+    - path: data/preprocessed/PUGG/structured_kaping/gpt-oss-20b/structured_kaping
+      hash: md5
+      md5: 493432b1b84e39025bdc15e870776f4f.dir
+      size: 4585119594
+      nfiles: 1
+  preprocess_gnn_gpt_oss@ComplexWebQuestions:
+    cmd: "PYTHONPATH=. python scripts/method/preprocess_gnn.py dataset=ComplexWebQuestions
+      llm=api/gpt-oss-20b\n"
+    outs:
+    - path: 
+        data/preprocessed/ComplexWebQuestions/structured_kaping/gpt-oss-20b/structured_kaping
+      hash: md5
+      md5: 7b38dae4c813aff5a1c6e38f38d7bbf8.dir
+      size: 5145537871
+      nfiles: 1
+  new_variants_exp_gemma_4_e4b_it@0:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=new_variants_exp/graph_text_GraphTransformer_lookup dataset=PUGG
+      llm=api/gemma-4-e4b-it\n"
+    deps:
+    - path: data/preprocessed/PUGG/structured_kaping/gemma-4-e4b-it/structured_kaping
+      hash: md5
+      md5: b3aed5b70bbf672d06c179c064284361.dir
+      size: 4586466410
+      nfiles: 1
+    outs:
+    - path: 
+        data/training/new_variants_exp/graph_text_GraphTransformer/lookup/PUGG/structured_kaping/gemma-4-e4b-it/structured_kaping
+      hash: md5
+      md5: 729f08a58e14331a587acd71219426b0.dir
+      size: 91024416
+      nfiles: 22
+  new_variants_exp_gpt_oss@1:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=new_variants_exp/graph_text_GraphTransformer_lookup dataset=WebQuestionsSP
+      llm=api/gpt-oss-20b\n"
+    deps:
+    - path: data/preprocessed/WebQuestionsSP/structured_kaping/gpt-oss-20b/structured_kaping
+      hash: md5
+      md5: e286d3e01f5747fd44b9272a8cfbf841.dir
+      size: 685139906
+      nfiles: 1
+    outs:
+    - path: 
+        data/training/new_variants_exp/graph_text_GraphTransformer/lookup/WebQuestionsSP/structured_kaping/gpt-oss-20b/structured_kaping
+      hash: md5
+      md5: e6be7e2a4fb3d17e1f72ceacecb6607a.dir
+      size: 91082682
+      nfiles: 22
+  new_variants_exp_gpt_oss@0:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=new_variants_exp/graph_text_GraphTransformer_lookup dataset=PUGG
+      llm=api/gpt-oss-20b\n"
+    deps:
+    - path: data/preprocessed/PUGG/structured_kaping/gpt-oss-20b/structured_kaping
+      hash: md5
+      md5: 493432b1b84e39025bdc15e870776f4f.dir
+      size: 4585119594
+      nfiles: 1
+    outs:
+    - path: 
+        data/training/new_variants_exp/graph_text_GraphTransformer/lookup/PUGG/structured_kaping/gpt-oss-20b/structured_kaping
+      hash: md5
+      md5: 8c7e6564e7f9dda10b95e35698b554af.dir
+      size: 91028305
+      nfiles: 22
+  new_variants_exp_gemma_4_e4b_it@1:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=new_variants_exp/graph_text_GraphTransformer_lookup dataset=WebQuestionsSP
+      llm=api/gemma-4-e4b-it\n"
+    deps:
+    - path: 
+        data/preprocessed/WebQuestionsSP/structured_kaping/gemma-4-e4b-it/structured_kaping
+      hash: md5
+      md5: ab8df823e9c87037ee8ed427762d4677.dir
+      size: 685952066
+      nfiles: 1
+    outs:
+    - path: 
+        data/training/new_variants_exp/graph_text_GraphTransformer/lookup/WebQuestionsSP/structured_kaping/gemma-4-e4b-it/structured_kaping
+      hash: md5
+      md5: 638dd46aff5b353cca9670384eb5929b.dir
+      size: 91083240
+      nfiles: 22
+  new_variants_exp_gpt_oss@3:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=new_variants_exp/graph_text_GAT_lookup dataset=PUGG llm=api/gpt-oss-20b\n"
+    deps:
+    - path: data/preprocessed/PUGG/structured_kaping/gpt-oss-20b/structured_kaping
+      hash: md5
+      md5: 493432b1b84e39025bdc15e870776f4f.dir
+      size: 4585119594
+      nfiles: 1
+    outs:
+    - path: 
+        data/training/new_variants_exp/graph_text_GAT/lookup/PUGG/structured_kaping/gpt-oss-20b/structured_kaping
+      hash: md5
+      md5: 575995b9506b612100129e89abd4e730.dir
+      size: 54482305
+      nfiles: 22
+  new_variants_exp_gemma_4_e4b_it@3:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=new_variants_exp/graph_text_GAT_lookup dataset=PUGG llm=api/gemma-4-e4b-it\n"
+    deps:
+    - path: data/preprocessed/PUGG/structured_kaping/gemma-4-e4b-it/structured_kaping
+      hash: md5
+      md5: b3aed5b70bbf672d06c179c064284361.dir
+      size: 4586466410
+      nfiles: 1
+    outs:
+    - path: 
+        data/training/new_variants_exp/graph_text_GAT/lookup/PUGG/structured_kaping/gemma-4-e4b-it/structured_kaping
+      hash: md5
+      md5: 25be59fba3e5cc1d840b2195ce3751fe.dir
+      size: 54478354
+      nfiles: 22
+  new_variants_exp_gpt_oss@4:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=new_variants_exp/graph_text_GAT_lookup dataset=WebQuestionsSP
+      llm=api/gpt-oss-20b\n"
+    deps:
+    - path: data/preprocessed/WebQuestionsSP/structured_kaping/gpt-oss-20b/structured_kaping
+      hash: md5
+      md5: e286d3e01f5747fd44b9272a8cfbf841.dir
+      size: 685139906
+      nfiles: 1
+    outs:
+    - path: 
+        data/training/new_variants_exp/graph_text_GAT/lookup/WebQuestionsSP/structured_kaping/gpt-oss-20b/structured_kaping
+      hash: md5
+      md5: fbc43ce7156253025017039c99572ff1.dir
+      size: 54536625
+      nfiles: 22
+  new_variants_exp_gemma_4_e4b_it@2:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=new_variants_exp/graph_text_GraphTransformer_lookup dataset=ComplexWebQuestions
+      llm=api/gemma-4-e4b-it\n"
+    deps:
+    - path: 
+        data/preprocessed/ComplexWebQuestions/structured_kaping/gemma-4-e4b-it/structured_kaping
+      hash: md5
+      md5: 0bb6fbcd30d728d07206be797ce385f6.dir
+      size: 5157000591
+      nfiles: 1
+    outs:
+    - path: 
+        data/training/new_variants_exp/graph_text_GraphTransformer/lookup/ComplexWebQuestions/structured_kaping/gemma-4-e4b-it/structured_kaping
+      hash: md5
+      md5: 39524b3fd111b712c4c201ee689e6b6a.dir
+      size: 91068973
+      nfiles: 22
+  new_variants_exp_gpt_oss@2:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=new_variants_exp/graph_text_GraphTransformer_lookup dataset=ComplexWebQuestions
+      llm=api/gpt-oss-20b\n"
+    deps:
+    - path: 
+        data/preprocessed/ComplexWebQuestions/structured_kaping/gpt-oss-20b/structured_kaping
+      hash: md5
+      md5: 7b38dae4c813aff5a1c6e38f38d7bbf8.dir
+      size: 5145537871
+      nfiles: 1
+    outs:
+    - path: 
+        data/training/new_variants_exp/graph_text_GraphTransformer/lookup/ComplexWebQuestions/structured_kaping/gpt-oss-20b/structured_kaping
+      hash: md5
+      md5: ebbc9a522db9f790c5564913ebcdbfeb.dir
+      size: 91076886
+      nfiles: 22
+  new_variants_exp_gemma_4_e4b_it@4:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=new_variants_exp/graph_text_GAT_lookup dataset=WebQuestionsSP
+      llm=api/gemma-4-e4b-it\n"
+    deps:
+    - path: 
+        data/preprocessed/WebQuestionsSP/structured_kaping/gemma-4-e4b-it/structured_kaping
+      hash: md5
+      md5: ab8df823e9c87037ee8ed427762d4677.dir
+      size: 685952066
+      nfiles: 1
+    outs:
+    - path: 
+        data/training/new_variants_exp/graph_text_GAT/lookup/WebQuestionsSP/structured_kaping/gemma-4-e4b-it/structured_kaping
+      hash: md5
+      md5: 7acec7132d279ca7f677203bc882c59b.dir
+      size: 54537181
+      nfiles: 22
+  new_variants_exp_gemma_4_e4b_it@5:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=new_variants_exp/graph_text_GAT_lookup dataset=ComplexWebQuestions
+      llm=api/gemma-4-e4b-it\n"
+    deps:
+    - path: 
+        data/preprocessed/ComplexWebQuestions/structured_kaping/gemma-4-e4b-it/structured_kaping
+      hash: md5
+      md5: 0bb6fbcd30d728d07206be797ce385f6.dir
+      size: 5157000591
+      nfiles: 1
+    outs:
+    - path: 
+        data/training/new_variants_exp/graph_text_GAT/lookup/ComplexWebQuestions/structured_kaping/gemma-4-e4b-it/structured_kaping
+      hash: md5
+      md5: 777444b6a4b7e0784edb231866307229.dir
+      size: 54522986
+      nfiles: 22
+  new_variants_exp_gpt_oss@5:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=new_variants_exp/graph_text_GAT_lookup dataset=ComplexWebQuestions
+      llm=api/gpt-oss-20b\n"
+    deps:
+    - path: 
+        data/preprocessed/ComplexWebQuestions/structured_kaping/gpt-oss-20b/structured_kaping
+      hash: md5
+      md5: 7b38dae4c813aff5a1c6e38f38d7bbf8.dir
+      size: 5145537871
+      nfiles: 1
+    outs:
+    - path: 
+        data/training/new_variants_exp/graph_text_GAT/lookup/ComplexWebQuestions/structured_kaping/gpt-oss-20b/structured_kaping
+      hash: md5
+      md5: 58b3264ddffd5ff5975344330b0dd560.dir
+      size: 54530823
+      nfiles: 22
+  baseline_llm_gpt_5_mini_gpt_oss@0:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=WebQuestionsSP processed_dataset=qa_answers
+      llm=api/gpt-5-mini qa_method=structured_kaping qa_method.llm_name=gpt-oss-20b
+      prompt=baseline_llm/graph_reasoning_triples\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/WebQuestionsSP/structured_kaping/gpt-oss-20b/structured_kaping/graph_reasoning_triples/gpt-5-mini
+      hash: md5
+      md5: fa0e9c13002b459badfc7a79dcc03dda.dir
+      size: 56739
+      nfiles: 10
+  baseline_llm_gpt_5_mini_gpt_oss@1:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=ComplexWebQuestions
+      processed_dataset=qa_answers llm=api/gpt-5-mini qa_method=structured_kaping
+      qa_method.llm_name=gpt-oss-20b prompt=baseline_llm/graph_reasoning_triples\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/ComplexWebQuestions/structured_kaping/gpt-oss-20b/structured_kaping/graph_reasoning_triples/gpt-5-mini
+      hash: md5
+      md5: 307c6b610508ce3854860aa082b408f4.dir
+      size: 183331
+      nfiles: 10
+  baseline_llm_gpt_5_mini_gpt_oss@2:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=PUGG processed_dataset=qa_answers
+      llm=api/gpt-5-mini qa_method=structured_kaping qa_method.llm_name=gpt-oss-20b
+      prompt=baseline_llm/graph_reasoning_triples\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/PUGG/structured_kaping/gpt-oss-20b/structured_kaping/graph_reasoning_triples/gpt-5-mini
+      hash: md5
+      md5: 22db0774c959e8b467982a90aa6d3a80.dir
+      size: 37595
+      nfiles: 10
+  baseline_llm_gpt_5_mini_gpt_oss@3:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=WebQuestionsSP processed_dataset=qa_answers
+      llm=api/gpt-5-mini qa_method=structured_kaping qa_method.llm_name=gpt-oss-20b
+      prompt=baseline_llm/graph\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/WebQuestionsSP/structured_kaping/gpt-oss-20b/structured_kaping/graph/gpt-5-mini
+      hash: md5
+      md5: 3f5096d4b0f7cd0e70e9af6fcf8c8a23.dir
+      size: 56739
+      nfiles: 10
+  baseline_llm_gpt_5_mini_gpt_oss@4:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=ComplexWebQuestions
+      processed_dataset=qa_answers llm=api/gpt-5-mini qa_method=structured_kaping
+      qa_method.llm_name=gpt-oss-20b prompt=baseline_llm/graph\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/ComplexWebQuestions/structured_kaping/gpt-oss-20b/structured_kaping/graph/gpt-5-mini
+      hash: md5
+      md5: 45519a656d717dc597ce6b40a3e022f7.dir
+      size: 183331
+      nfiles: 10
+  baseline_llm_gpt_5_mini_gpt_oss@5:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=PUGG processed_dataset=qa_answers
+      llm=api/gpt-5-mini qa_method=structured_kaping qa_method.llm_name=gpt-oss-20b
+      prompt=baseline_llm/graph\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/PUGG/structured_kaping/gpt-oss-20b/structured_kaping/graph/gpt-5-mini
+      hash: md5
+      md5: 986c589eb0c74e135fd6bdef7d4b5054.dir
+      size: 37595
+      nfiles: 10
+  baseline_llm_gpt_5_mini_gemma_4_e4b_it@0:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=WebQuestionsSP processed_dataset=qa_answers
+      llm=api/gpt-5-mini qa_method=structured_kaping qa_method.llm_name=gemma-4-e4b-it
+      prompt=baseline_llm/graph_reasoning_triples\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/WebQuestionsSP/structured_kaping/gemma-4-e4b-it/structured_kaping/graph_reasoning_triples/gpt-5-mini
+      hash: md5
+      md5: 13092d985b6b83b0752e7e299ec8720f.dir
+      size: 55891
+      nfiles: 10
+  baseline_llm_gpt_5_mini_gemma_4_e4b_it@1:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=ComplexWebQuestions
+      processed_dataset=qa_answers llm=api/gpt-5-mini qa_method=structured_kaping
+      qa_method.llm_name=gemma-4-e4b-it prompt=baseline_llm/graph_reasoning_triples\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/ComplexWebQuestions/structured_kaping/gemma-4-e4b-it/structured_kaping/graph_reasoning_triples/gpt-5-mini
+      hash: md5
+      md5: 30c7e25114031ac3aeeddc72ac58c6a1.dir
+      size: 181211
+      nfiles: 10
+  baseline_llm_gpt_5_mini_gemma_4_e4b_it@2:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=PUGG processed_dataset=qa_answers
+      llm=api/gpt-5-mini qa_method=structured_kaping qa_method.llm_name=gemma-4-e4b-it
+      prompt=baseline_llm/graph_reasoning_triples\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/PUGG/structured_kaping/gemma-4-e4b-it/structured_kaping/graph_reasoning_triples/gpt-5-mini
+      hash: md5
+      md5: 2a6d49a609bbe9407dd429950d087be2.dir
+      size: 36611
+      nfiles: 10
+  baseline_llm_gpt_5_mini_gemma_4_e4b_it@3:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=WebQuestionsSP processed_dataset=qa_answers
+      llm=api/gpt-5-mini qa_method=structured_kaping qa_method.llm_name=gemma-4-e4b-it
+      prompt=baseline_llm/graph\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/WebQuestionsSP/structured_kaping/gemma-4-e4b-it/structured_kaping/graph/gpt-5-mini
+      hash: md5
+      md5: d64b2c68048fa0577efaa8822ddf368d.dir
+      size: 55891
+      nfiles: 10
+  baseline_llm_gpt_5_mini_gemma_4_e4b_it@4:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=ComplexWebQuestions
+      processed_dataset=qa_answers llm=api/gpt-5-mini qa_method=structured_kaping
+      qa_method.llm_name=gemma-4-e4b-it prompt=baseline_llm/graph\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/ComplexWebQuestions/structured_kaping/gemma-4-e4b-it/structured_kaping/graph/gpt-5-mini
+      hash: md5
+      md5: f5f35cf1651152f1dbceab9f8436844b.dir
+      size: 181211
+      nfiles: 10
+  baseline_llm_gpt_5_mini_gemma_4_e4b_it@5:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=PUGG processed_dataset=qa_answers
+      llm=api/gpt-5-mini qa_method=structured_kaping qa_method.llm_name=gemma-4-e4b-it
+      prompt=baseline_llm/graph\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/PUGG/structured_kaping/gemma-4-e4b-it/structured_kaping/graph/gpt-5-mini
+      hash: md5
+      md5: 7713c9c7744c77e310475a15ef171a5a.dir
+      size: 36611
+      nfiles: 10
+  process_datasets_topk@PUGG_topk:
+    cmd: "PYTHONPATH=. python scripts/process_datasets.py --dataset-name PUGG_topk\n"
+    outs:
+    - path: data/datasets/PUGG_topk
+      hash: md5
+      md5: 78e436a020e18c6d69866626cf17cd2a.dir
+      size: 6250572912
+      nfiles: 29
+  train_gretriever@WebQuestionsSP:
+    cmd: "PYTHONPATH=. python scripts/method/train_gretriever.py dataset=WebQuestionsSP\n"
+    outs:
+    - path: data/predictions/qa_answers_raw/WebQuestionsSP/gretriever
+      hash: md5
+      md5: 061c1aa8e0027b754636194bce61b828.dir
+      size: 691422
+      nfiles: 10
+    - path: data/training_gretriever/WebQuestionsSP
+      hash: md5
+      md5: 222198d0b48767dce9302059cc59cd75.dir
+      size: 50435804
+      nfiles: 5
+  train_gretriever@PUGG:
+    cmd: "PYTHONPATH=. python scripts/method/train_gretriever.py dataset=PUGG\n"
+    outs:
+    - path: data/predictions/qa_answers_raw/PUGG/gretriever
+      hash: md5
+      md5: c19b2664e136ebaa2f091f1efdbad216.dir
+      size: 763814
+      nfiles: 10
+    - path: data/training_gretriever/PUGG
+      hash: md5
+      md5: 231c680a48e25cce195595b44d83300b.dir
+      size: 50435828
+      nfiles: 5
+  process_datasets_topk@WebQuestionsSP_topk:
+    cmd: "PYTHONPATH=. python scripts/process_datasets.py --dataset-name WebQuestionsSP_topk\n"
+    outs:
+    - path: data/datasets/WebQuestionsSP_topk
+      hash: md5
+      md5: 365d2840ba3c493fab8f96b5494f3da8.dir
+      size: 11481873233
+      nfiles: 29
+  question_node_ablation_exp@1:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=question_node_ablation_exp/question_node_answer_nodes dataset=PUGG\n"
+    outs:
+    - path: 
+        data/training/question_node_ablation_exp/graph_text_GraphTransformer/question_node_answer_nodes/PUGG/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 34b372c6b8a58065df9b746dd2f3a1bf.dir
+      size: 91036586
+      nfiles: 22
+  question_node_ablation_exp@0:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=question_node_ablation_exp/question_node_all_nodes dataset=PUGG\n"
+    outs:
+    - path: 
+        data/training/question_node_ablation_exp/graph_text_GraphTransformer/question_node_all_nodes/PUGG/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 91082f3614179457243bce79338c30f4.dir
+      size: 91036469
+      nfiles: 22
+  text_encoder_exp@0:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_text_encoder.py
+      --multirun +sweep=text_encoder_exp/roberta_large dataset=WebQuestionsSP\n"
+    deps:
+    - path: 
+        data/preprocessed/WebQuestionsSP/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 4448a683f7c33feb03118fc8b776b8ed.dir
+      size: 685678722
+      nfiles: 1
+    - path: llm_kg/models/text_encoder
+      hash: md5
+      md5: 0cf76f27ab04cab34cc1fe3d7e3ddd68.dir
+      size: 23548
+      nfiles: 6
+    - path: scripts/method/train_text_encoder.py
+      hash: md5
+      md5: ece010ee0c46a41b9a5f8b713d835743
+      size: 6503
+    outs:
+    - path: 
+        data/training_text_encoder/roberta_large/WebQuestionsSP/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: b7f8015fcc1e1868317189a2cf5bd45b.dir
+      size: 12794660917
+      nfiles: 22
+  question_node_ablation_exp@3:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=question_node_ablation_exp/question_node_answer_nodes dataset=WebQuestionsSP\n"
+    outs:
+    - path: 
+        data/training/question_node_ablation_exp/graph_text_GraphTransformer/question_node_answer_nodes/WebQuestionsSP/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 26ef0a8cf73d5f17ed92337f9a342e52.dir
+      size: 91105014
+      nfiles: 22
+  question_node_ablation_exp@2:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=question_node_ablation_exp/question_node_all_nodes dataset=WebQuestionsSP\n"
+    outs:
+    - path: 
+        data/training/question_node_ablation_exp/graph_text_GraphTransformer/question_node_all_nodes/WebQuestionsSP/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 0b0e09898db4b36350ad20b335197a70.dir
+      size: 91104895
+      nfiles: 22
+  question_node_ablation_exp@4:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=question_node_ablation_exp/question_node_all_nodes dataset=ComplexWebQuestions\n"
+    outs:
+    - path: 
+        data/training/question_node_ablation_exp/graph_text_GraphTransformer/question_node_all_nodes/ComplexWebQuestions/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 994ba7122d4151e726f000b7d5c80996.dir
+      size: 91156871
+      nfiles: 22
+  question_node_ablation_exp@5:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=question_node_ablation_exp/question_node_answer_nodes dataset=ComplexWebQuestions\n"
+    outs:
+    - path: 
+        data/training/question_node_ablation_exp/graph_text_GraphTransformer/question_node_answer_nodes/ComplexWebQuestions/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 99074f99e326f4b6854a1cc6b44b8dab.dir
+      size: 91156988
+      nfiles: 22
+  text_encoder_exp@1:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_text_encoder.py
+      --multirun +sweep=text_encoder_exp/roberta_large dataset=ComplexWebQuestions\n"
+    deps:
+    - path: 
+        data/preprocessed/ComplexWebQuestions/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 68792fa91d12ee7d810bc05610bba2d7.dir
+      size: 5152179215
+      nfiles: 1
+    - path: llm_kg/models/text_encoder
+      hash: md5
+      md5: 0cf76f27ab04cab34cc1fe3d7e3ddd68.dir
+      size: 23548
+      nfiles: 6
+    - path: scripts/method/train_text_encoder.py
+      hash: md5
+      md5: ece010ee0c46a41b9a5f8b713d835743
+      size: 6503
+    outs:
+    - path: 
+        data/training_text_encoder/roberta_large/ComplexWebQuestions/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: cdde6008e20bc30ccaf6be96a4cf3e53.dir
+      size: 12794731490
+      nfiles: 22
+  text_encoder_exp@2:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_text_encoder.py
+      --multirun +sweep=text_encoder_exp/polish_roberta_large dataset=PUGG\n"
+    deps:
+    - path: 
+        data/preprocessed/PUGG/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 5eaabe3ea8b4847a82812f4b0e8a6318.dir
+      size: 4585932394
+      nfiles: 1
+    - path: llm_kg/models/text_encoder
+      hash: md5
+      md5: 0cf76f27ab04cab34cc1fe3d7e3ddd68.dir
+      size: 23548
+      nfiles: 6
+    - path: scripts/method/train_text_encoder.py
+      hash: md5
+      md5: ece010ee0c46a41b9a5f8b713d835743
+      size: 6503
+    outs:
+    - path: 
+        data/training_text_encoder/polish_roberta_large/PUGG/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 641dbd3d2be5a7d1ff9a61d8991d8832.dir
+      size: 15660287820
+      nfiles: 22
+  process_datasets_topk@ComplexWebQuestions_topk:
+    cmd: "PYTHONPATH=. python scripts/process_datasets.py --dataset-name ComplexWebQuestions_topk\n"
+    outs:
+    - path: data/datasets/ComplexWebQuestions_topk
+      hash: md5
+      md5: f3c6c29ace7526b889d5e6a0591327fe.dir
+      size: 46350507901
+      nfiles: 51
+  mark_qa_answer_nodes_gretriever@WebQuestionsSP:
+    cmd: "PYTHONPATH=. python scripts/mark_qa_answer_nodes.py dataset=WebQuestionsSP\n"
+    deps:
+    - path: data/predictions/qa_answers_raw/WebQuestionsSP/gretriever
+      hash: md5
+      md5: 061c1aa8e0027b754636194bce61b828.dir
+      size: 691422
+      nfiles: 10
+    outs:
+    - path: 
+        data/predictions/qa_answers/WebQuestionsSP/gretriever/llama2_7b_chat/gat_frozen_pt
+      hash: md5
+      md5: d9d7d261c7cdb6b112d275408b83465d.dir
+      size: 5621482643
+      nfiles: 255
+  arch_ablation_exp@0:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=arch_ablation_exp/graph_text_GCN_lookup dataset=PUGG\n"
+    outs:
+    - path: 
+        data/training/arch_ablation_exp/graph_text_GCN/lookup/PUGG/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 5f5d2431f6ee270171f4fda0f26e624c.dir
+      size: 35453954
+      nfiles: 22
+  arch_ablation_exp@3:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=arch_ablation_exp/graph_text_GraphSAGE_lookup dataset=PUGG\n"
+    outs:
+    - path: 
+        data/training/arch_ablation_exp/graph_text_GraphSAGE/lookup/PUGG/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: ebf30eda36ad106959dcdcaa2fad08f2.dir
+      size: 47636077
+      nfiles: 22
+  mark_qa_answer_nodes_gretriever@PUGG:
+    cmd: "PYTHONPATH=. python scripts/mark_qa_answer_nodes.py dataset=PUGG\n"
+    deps:
+    - path: data/predictions/qa_answers_raw/PUGG/gretriever
+      hash: md5
+      md5: c19b2664e136ebaa2f091f1efdbad216.dir
+      size: 763814
+      nfiles: 10
+    outs:
+    - path: data/predictions/qa_answers/PUGG/gretriever/llama2_7b_chat/gat_frozen_pt
+      hash: md5
+      md5: 384c8951674583b0c3d804789339eed3.dir
+      size: 36575494763
+      nfiles: 250
+  arch_ablation_exp@4:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=arch_ablation_exp/graph_text_GraphSAGE_lookup dataset=WebQuestionsSP\n"
+    outs:
+    - path: 
+        data/training/arch_ablation_exp/graph_text_GraphSAGE/lookup/WebQuestionsSP/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 2bb87d91faf4e037c6d4672106b1b9c2.dir
+      size: 47704499
+      nfiles: 22
+  arch_ablation_exp@1:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=arch_ablation_exp/graph_text_GCN_lookup dataset=WebQuestionsSP\n"
+    outs:
+    - path: 
+        data/training/arch_ablation_exp/graph_text_GCN/lookup/WebQuestionsSP/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 8258726afffc1e902c39f1c80e3b256b.dir
+      size: 35522575
+      nfiles: 22
+  arch_ablation_exp@2:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=arch_ablation_exp/graph_text_GCN_lookup dataset=ComplexWebQuestions\n"
+    outs:
+    - path: 
+        data/training/arch_ablation_exp/graph_text_GCN/lookup/ComplexWebQuestions/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 2bd3dd91bbf65493a229145d6a187a45.dir
+      size: 35574361
+      nfiles: 22
+  predict_qa_topk@0:
+    cmd: "PYTHONPATH=. python scripts/predict_qa.py dataset=WebQuestionsSP_topk llm=api/Llama-4-Scout-17B-16E-Instruct
+      qa_method=structured_kaping\n"
+    outs:
+    - path: 
+        data/predictions/qa_answers/WebQuestionsSP_topk/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: e21032c178444a02e48695bf9210c157.dir
+      size: 3258865
+      nfiles: 10
+  arch_ablation_exp@5:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=arch_ablation_exp/graph_text_GraphSAGE_lookup dataset=ComplexWebQuestions\n"
+    outs:
+    - path: 
+        data/training/arch_ablation_exp/graph_text_GraphSAGE/lookup/ComplexWebQuestions/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: b8d6d315c63901d34bd4afcb4ba959c2.dir
+      size: 47756555
+      nfiles: 22
+  preprocess_gnn_topk@WebQuestionsSP_topk:
+    cmd: "PYTHONPATH=. python scripts/method/preprocess_gnn.py dataset=WebQuestionsSP_topk\n"
+    outs:
+    - path: 
+        data/preprocessed/WebQuestionsSP_topk/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: e8c0fb46207083e021b506bc30f00b5c.dir
+      size: 3349683138
+      nfiles: 1
+  preprocess_gnn_gretriever@WebQuestionsSP:
+    cmd: "PYTHONPATH=. python scripts/method/preprocess_gnn.py dataset=WebQuestionsSP
+      qa_method=gretriever\n"
+    outs:
+    - path: data/preprocessed/WebQuestionsSP/gretriever/llama2_7b_chat/gat_frozen_pt
+      hash: md5
+      md5: 4cf28ef9ab9aed917683fd8f8444de2c.dir
+      size: 684318850
+      nfiles: 1
+  preprocess_gnn_gretriever@PUGG:
+    cmd: "PYTHONPATH=. python scripts/method/preprocess_gnn.py dataset=PUGG qa_method=gretriever\n"
+    outs:
+    - path: data/preprocessed/PUGG/gretriever/llama2_7b_chat/gat_frozen_pt
+      hash: md5
+      md5: 12ebaf8129086244fb3bda0a3121a34f.dir
+      size: 4584129066
+      nfiles: 1
+  predict_qa_topk@2:
+    cmd: "PYTHONPATH=. python scripts/predict_qa.py dataset=PUGG_topk llm=api/Llama-4-Scout-17B-16E-Instruct
+      qa_method=structured_kaping\n"
+    outs:
+    - path: 
+        data/predictions/qa_answers/PUGG_topk/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 0e7511e479950bc978c68cc38799f08a.dir
+      size: 2889593
+      nfiles: 10
+  preprocess_gnn_topk@PUGG_topk:
+    cmd: "PYTHONPATH=. python scripts/method/preprocess_gnn.py dataset=PUGG_topk\n"
+    outs:
+    - path: 
+        data/preprocessed/PUGG_topk/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: a5723d2e35719c6594957cd8f07209a9.dir
+      size: 3814095130
+      nfiles: 1
+  text_encoder_exp_gpt_oss@0:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_text_encoder.py
+      --multirun +sweep=text_encoder_exp/roberta_large dataset=WebQuestionsSP llm=api/gpt-oss-20b\n"
+    deps:
+    - path: data/preprocessed/WebQuestionsSP/structured_kaping/gpt-oss-20b/structured_kaping
+      hash: md5
+      md5: e286d3e01f5747fd44b9272a8cfbf841.dir
+      size: 685139906
+      nfiles: 1
+    - path: llm_kg/models/text_encoder
+      hash: md5
+      md5: 0cf76f27ab04cab34cc1fe3d7e3ddd68.dir
+      size: 23548
+      nfiles: 6
+    - path: scripts/method/train_text_encoder.py
+      hash: md5
+      md5: ece010ee0c46a41b9a5f8b713d835743
+      size: 6503
+    outs:
+    - path: 
+        data/training_text_encoder/roberta_large/WebQuestionsSP/structured_kaping/gpt-oss-20b/structured_kaping
+      hash: md5
+      md5: 923eaf22f0f0b1c498895d5b2ddd020f.dir
+      size: 12794641918
+      nfiles: 22
+  text_encoder_exp_gemma_4_e4b_it@0:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_text_encoder.py
+      --multirun +sweep=text_encoder_exp/roberta_large dataset=WebQuestionsSP llm=api/gemma-4-e4b-it\n"
+    deps:
+    - path: 
+        data/preprocessed/WebQuestionsSP/structured_kaping/gemma-4-e4b-it/structured_kaping
+      hash: md5
+      md5: ab8df823e9c87037ee8ed427762d4677.dir
+      size: 685952066
+      nfiles: 1
+    - path: llm_kg/models/text_encoder
+      hash: md5
+      md5: 0cf76f27ab04cab34cc1fe3d7e3ddd68.dir
+      size: 23548
+      nfiles: 6
+    - path: scripts/method/train_text_encoder.py
+      hash: md5
+      md5: ece010ee0c46a41b9a5f8b713d835743
+      size: 6503
+    outs:
+    - path: 
+        data/training_text_encoder/roberta_large/WebQuestionsSP/structured_kaping/gemma-4-e4b-it/structured_kaping
+      hash: md5
+      md5: 007b2dafa190d83b56e6749858324736.dir
+      size: 12794641696
+      nfiles: 22
+  train_gretriever@ComplexWebQuestions:
+    cmd: "PYTHONPATH=. python scripts/method/train_gretriever.py dataset=ComplexWebQuestions\n"
+    outs:
+    - path: data/predictions/qa_answers_raw/ComplexWebQuestions/gretriever
+      hash: md5
+      md5: 93264c5fde41bedb3d50227fcd16a78c.dir
+      size: 6218894
+      nfiles: 10
+    - path: data/training_gretriever/ComplexWebQuestions
+      hash: md5
+      md5: 04b29434db20de21352a53b5674db02d.dir
+      size: 50435835
+      nfiles: 5
+  text_encoder_exp_gemma_4_e4b_it@1:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_text_encoder.py
+      --multirun +sweep=text_encoder_exp/roberta_large dataset=ComplexWebQuestions
+      llm=api/gemma-4-e4b-it\n"
+    deps:
+    - path: 
+        data/preprocessed/ComplexWebQuestions/structured_kaping/gemma-4-e4b-it/structured_kaping
+      hash: md5
+      md5: 0bb6fbcd30d728d07206be797ce385f6.dir
+      size: 5157000591
+      nfiles: 1
+    - path: llm_kg/models/text_encoder
+      hash: md5
+      md5: 0cf76f27ab04cab34cc1fe3d7e3ddd68.dir
+      size: 23548
+      nfiles: 6
+    - path: scripts/method/train_text_encoder.py
+      hash: md5
+      md5: ece010ee0c46a41b9a5f8b713d835743
+      size: 6503
+    outs:
+    - path: 
+        data/training_text_encoder/roberta_large/ComplexWebQuestions/structured_kaping/gemma-4-e4b-it/structured_kaping
+      hash: md5
+      md5: b56b2a94f26f6d13fa6e2bf7a1b74ed2.dir
+      size: 12794640063
+      nfiles: 22
+  text_encoder_exp_gpt_oss@1:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_text_encoder.py
+      --multirun +sweep=text_encoder_exp/roberta_large dataset=ComplexWebQuestions
+      llm=api/gpt-oss-20b\n"
+    deps:
+    - path: 
+        data/preprocessed/ComplexWebQuestions/structured_kaping/gpt-oss-20b/structured_kaping
+      hash: md5
+      md5: 7b38dae4c813aff5a1c6e38f38d7bbf8.dir
+      size: 5145537871
+      nfiles: 1
+    - path: llm_kg/models/text_encoder
+      hash: md5
+      md5: 0cf76f27ab04cab34cc1fe3d7e3ddd68.dir
+      size: 23548
+      nfiles: 6
+    - path: scripts/method/train_text_encoder.py
+      hash: md5
+      md5: ece010ee0c46a41b9a5f8b713d835743
+      size: 6503
+    outs:
+    - path: 
+        data/training_text_encoder/roberta_large/ComplexWebQuestions/structured_kaping/gpt-oss-20b/structured_kaping
+      hash: md5
+      md5: 3cd1def6dc550d22018e27e388a82cf2.dir
+      size: 12794647960
+      nfiles: 22
+  text_encoder_exp_gemma_4_e4b_it@2:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_text_encoder.py
+      --multirun +sweep=text_encoder_exp/polish_roberta_large dataset=PUGG llm=api/gemma-4-e4b-it\n"
+    deps:
+    - path: data/preprocessed/PUGG/structured_kaping/gemma-4-e4b-it/structured_kaping
+      hash: md5
+      md5: b3aed5b70bbf672d06c179c064284361.dir
+      size: 4586466410
+      nfiles: 1
+    - path: llm_kg/models/text_encoder
+      hash: md5
+      md5: 0cf76f27ab04cab34cc1fe3d7e3ddd68.dir
+      size: 23548
+      nfiles: 6
+    - path: scripts/method/train_text_encoder.py
+      hash: md5
+      md5: ece010ee0c46a41b9a5f8b713d835743
+      size: 6503
+    outs:
+    - path: 
+        data/training_text_encoder/polish_roberta_large/PUGG/structured_kaping/gemma-4-e4b-it/structured_kaping
+      hash: md5
+      md5: fdb8431b8fff6d65413d65a3ba11b597.dir
+      size: 15660272094
+      nfiles: 22
+  mark_qa_answer_nodes_gretriever@ComplexWebQuestions:
+    cmd: "PYTHONPATH=. python scripts/mark_qa_answer_nodes.py dataset=ComplexWebQuestions\n"
+    deps:
+    - path: data/predictions/qa_answers_raw/ComplexWebQuestions/gretriever
+      hash: md5
+      md5: 93264c5fde41bedb3d50227fcd16a78c.dir
+      size: 6218894
+      nfiles: 10
+    outs:
+    - path: 
+        data/predictions/qa_answers/ComplexWebQuestions/gretriever/llama2_7b_chat/gat_frozen_pt
+      hash: md5
+      md5: 09ca0a6739a11b2bc22f2d1ccfdb4cfd.dir
+      size: 40661811075
+      nfiles: 250
+  text_encoder_exp_gpt_oss@2:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_text_encoder.py
+      --multirun +sweep=text_encoder_exp/polish_roberta_large dataset=PUGG llm=api/gpt-oss-20b\n"
+    deps:
+    - path: data/preprocessed/PUGG/structured_kaping/gpt-oss-20b/structured_kaping
+      hash: md5
+      md5: 493432b1b84e39025bdc15e870776f4f.dir
+      size: 4585119594
+      nfiles: 1
+    - path: llm_kg/models/text_encoder
+      hash: md5
+      md5: 0cf76f27ab04cab34cc1fe3d7e3ddd68.dir
+      size: 23548
+      nfiles: 6
+    - path: scripts/method/train_text_encoder.py
+      hash: md5
+      md5: ece010ee0c46a41b9a5f8b713d835743
+      size: 6503
+    outs:
+    - path: 
+        data/training_text_encoder/polish_roberta_large/PUGG/structured_kaping/gpt-oss-20b/structured_kaping
+      hash: md5
+      md5: bfe8a1aed64c28ce51efcdf53e59a4f3.dir
+      size: 15660276099
+      nfiles: 22
+  preprocess_gnn_gretriever@ComplexWebQuestions:
+    cmd: "PYTHONPATH=. python scripts/method/preprocess_gnn.py dataset=ComplexWebQuestions
+      qa_method=gretriever\n"
+    outs:
+    - path: data/preprocessed/ComplexWebQuestions/gretriever/llama2_7b_chat/gat_frozen_pt
+      hash: md5
+      md5: abfea2c128b60733b55257febc70fb8e.dir
+      size: 5137732623
+      nfiles: 1
+  train_gnn_gretriever@2:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=gretriever_exp/graph_text_GraphTransformer_lookup dataset=PUGG
+      qa_method=gretriever\n"
+    outs:
+    - path: 
+        data/training/gretriever_exp/graph_text_GraphTransformer/PUGG/gretriever/llama2_7b_chat/gat_frozen_pt
+      hash: md5
+      md5: a964b0a2be884f9ad85c16f3113477ac.dir
+      size: 91023361
+      nfiles: 22
+  train_gnn_gretriever@0:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=gretriever_exp/graph_text_GraphTransformer_lookup dataset=WebQuestionsSP
+      qa_method=gretriever\n"
+    outs:
+    - path: 
+        data/training/gretriever_exp/graph_text_GraphTransformer/WebQuestionsSP/gretriever/llama2_7b_chat/gat_frozen_pt
+      hash: md5
+      md5: 41031a3198d87d98b00c30a17ec76d8f.dir
+      size: 91058805
+      nfiles: 22
+  train_gnn_gretriever@6:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=gretriever_exp/graph_text_GINE_lookup dataset=WebQuestionsSP
+      qa_method=gretriever\n"
+    outs:
+    - path: 
+        data/training/gretriever_exp/graph_text_GINE/WebQuestionsSP/gretriever/llama2_7b_chat/gat_frozen_pt
+      hash: md5
+      md5: cbf809634eb92995b1a158e7ee192e03.dir
+      size: 89072613
+      nfiles: 22
+  train_gnn_gretriever@3:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=gretriever_exp/graph_text_GAT_lookup dataset=WebQuestionsSP
+      qa_method=gretriever\n"
+    outs:
+    - path: 
+        data/training/gretriever_exp/graph_text_GAT/WebQuestionsSP/gretriever/llama2_7b_chat/gat_frozen_pt
+      hash: md5
+      md5: 649534f51bdfcd3ca0a75f7e7204b2f6.dir
+      size: 54512722
+      nfiles: 22
+  train_gnn_gretriever@8:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=gretriever_exp/graph_text_GINE_lookup dataset=PUGG qa_method=gretriever\n"
+    outs:
+    - path: 
+        data/training/gretriever_exp/graph_text_GINE/PUGG/gretriever/llama2_7b_chat/gat_frozen_pt
+      hash: md5
+      md5: 19d137afc46d958d8daf6511b1fe1da7.dir
+      size: 89037163
+      nfiles: 22
+  train_gnn_gretriever@4:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=gretriever_exp/graph_text_GAT_lookup dataset=ComplexWebQuestions
+      qa_method=gretriever\n"
+    outs:
+    - path: 
+        data/training/gretriever_exp/graph_text_GAT/ComplexWebQuestions/gretriever/llama2_7b_chat/gat_frozen_pt
+      hash: md5
+      md5: 91754f9a08e4ac8d8ff31cd454d3d514.dir
+      size: 54569255
+      nfiles: 22
+  train_gnn_gretriever@1:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=gretriever_exp/graph_text_GraphTransformer_lookup dataset=ComplexWebQuestions
+      qa_method=gretriever\n"
+    outs:
+    - path: 
+        data/training/gretriever_exp/graph_text_GraphTransformer/ComplexWebQuestions/gretriever/llama2_7b_chat/gat_frozen_pt
+      hash: md5
+      md5: e2ee792ca3c6dc608ee8c17b57f128fd.dir
+      size: 91115339
+      nfiles: 22
+  train_gnn_gretriever@5:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=gretriever_exp/graph_text_GAT_lookup dataset=PUGG qa_method=gretriever\n"
+    outs:
+    - path: 
+        data/training/gretriever_exp/graph_text_GAT/PUGG/gretriever/llama2_7b_chat/gat_frozen_pt
+      hash: md5
+      md5: 25bbe9135af0697441a230e1e75a2480.dir
+      size: 54477267
+      nfiles: 22
+  train_gnn_gretriever@7:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=gretriever_exp/graph_text_GINE_lookup dataset=ComplexWebQuestions
+      qa_method=gretriever\n"
+    outs:
+    - path: 
+        data/training/gretriever_exp/graph_text_GINE/ComplexWebQuestions/gretriever/llama2_7b_chat/gat_frozen_pt
+      hash: md5
+      md5: c0ec19439a92459a769cf2e5c430d063.dir
+      size: 89128954
+      nfiles: 22
+  baseline_llm_gpt_5_mini_gretriever@WebQuestionsSP:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=WebQuestionsSP processed_dataset=qa_answers
+      llm=api/gpt-5-mini qa_method=gretriever prompt=baseline_llm/graph\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/WebQuestionsSP/gretriever/llama2_7b_chat/gat_frozen_pt/graph/gpt-5-mini
+      hash: md5
+      md5: 41058029ce6e7882fc45fc985947c9f9.dir
+      size: 46787
+      nfiles: 10
+  text_encoder_exp_gretriever@2:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_text_encoder.py
+      --multirun +sweep=text_encoder_exp/polish_roberta_large dataset=PUGG qa_method=gretriever\n"
+    deps:
+    - path: data/preprocessed/PUGG/gretriever/llama2_7b_chat/gat_frozen_pt
+      hash: md5
+      md5: 12ebaf8129086244fb3bda0a3121a34f.dir
+      size: 4584129066
+      nfiles: 1
+    - path: llm_kg/models/text_encoder
+      hash: md5
+      md5: 0cf76f27ab04cab34cc1fe3d7e3ddd68.dir
+      size: 23548
+      nfiles: 6
+    - path: scripts/method/train_text_encoder.py
+      hash: md5
+      md5: ece010ee0c46a41b9a5f8b713d835743
+      size: 6503
+    outs:
+    - path: 
+        data/training_text_encoder/polish_roberta_large/PUGG/gretriever/llama2_7b_chat/gat_frozen_pt
+      hash: md5
+      md5: 402717091b6ff8ac7ac1ad93eaaa9273.dir
+      size: 15660275267
+      nfiles: 22
+  new_variants_exp_topk@3:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=new_variants_exp/graph_text_GAT_lookup dataset=PUGG_topk\n"
+    outs:
+    - path: 
+        data/training/new_variants_exp/graph_text_GAT/lookup/PUGG_topk/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 77c726d53020c8edd7936c80fc2f927e.dir
+      size: 54510958
+      nfiles: 22
+  text_encoder_exp_gretriever@0:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_text_encoder.py
+      --multirun +sweep=text_encoder_exp/roberta_large dataset=WebQuestionsSP qa_method=gretriever\n"
+    deps:
+    - path: data/preprocessed/WebQuestionsSP/gretriever/llama2_7b_chat/gat_frozen_pt
+      hash: md5
+      md5: 4cf28ef9ab9aed917683fd8f8444de2c.dir
+      size: 684318850
+      nfiles: 1
+    - path: llm_kg/models/text_encoder
+      hash: md5
+      md5: 0cf76f27ab04cab34cc1fe3d7e3ddd68.dir
+      size: 23548
+      nfiles: 6
+    - path: scripts/method/train_text_encoder.py
+      hash: md5
+      md5: ece010ee0c46a41b9a5f8b713d835743
+      size: 6503
+    outs:
+    - path: 
+        data/training_text_encoder/roberta_large/WebQuestionsSP/gretriever/llama2_7b_chat/gat_frozen_pt
+      hash: md5
+      md5: da6e0c1d201c5c86af55a790421348e8.dir
+      size: 12794623075
+      nfiles: 22
+  new_variants_exp_gpt_oss@6:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=new_variants_exp/graph_text_GINE_lookup dataset=PUGG llm=api/gpt-oss-20b\n"
+    deps:
+    - path: data/preprocessed/PUGG/structured_kaping/gpt-oss-20b/structured_kaping
+      hash: md5
+      md5: 493432b1b84e39025bdc15e870776f4f.dir
+      size: 4585119594
+      nfiles: 1
+    outs:
+    - path: 
+        data/training/new_variants_exp/graph_text_GINE/lookup/PUGG/structured_kaping/gpt-oss-20b/structured_kaping
+      hash: md5
+      md5: 1d2c1ce40b0772deed01e784c703d22c.dir
+      size: 89042105
+      nfiles: 22
+  new_variants_exp_topk@0:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=new_variants_exp/graph_text_GraphTransformer_lookup dataset=PUGG_topk\n"
+    outs:
+    - path: 
+        data/training/new_variants_exp/graph_text_GraphTransformer/lookup/PUGG_topk/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 07ffe488c9ea49c47cd3510714486381.dir
+      size: 91057029
+      nfiles: 22
+  baseline_llm_gpt_5_mini_gretriever@ComplexWebQuestions:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=ComplexWebQuestions
+      processed_dataset=qa_answers llm=api/gpt-5-mini qa_method=gretriever prompt=baseline_llm/graph\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/ComplexWebQuestions/gretriever/llama2_7b_chat/gat_frozen_pt/graph/gpt-5-mini
+      hash: md5
+      md5: f4909fa9ffb1939d9f7793172e2a0d0f.dir
+      size: 176643
+      nfiles: 10
+  new_variants_exp_topk@4:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=new_variants_exp/graph_text_GAT_lookup dataset=WebQuestionsSP_topk\n"
+    outs:
+    - path: 
+        data/training/new_variants_exp/graph_text_GAT/lookup/WebQuestionsSP_topk/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: a3570e3c55b70b8e0f2ab66490a2953d.dir
+      size: 54592037
+      nfiles: 22
+  new_variants_exp_gemma_4_e4b_it@7:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=new_variants_exp/graph_text_GINE_lookup dataset=WebQuestionsSP
+      llm=api/gemma-4-e4b-it\n"
+    deps:
+    - path: 
+        data/preprocessed/WebQuestionsSP/structured_kaping/gemma-4-e4b-it/structured_kaping
+      hash: md5
+      md5: ab8df823e9c87037ee8ed427762d4677.dir
+      size: 685952066
+      nfiles: 1
+    outs:
+    - path: 
+        data/training/new_variants_exp/graph_text_GINE/lookup/WebQuestionsSP/structured_kaping/gemma-4-e4b-it/structured_kaping
+      hash: md5
+      md5: c7823116486ab82df8e6e9a27a62f0af.dir
+      size: 89097046
+      nfiles: 22
+  new_variants_exp_gpt_oss@7:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=new_variants_exp/graph_text_GINE_lookup dataset=WebQuestionsSP
+      llm=api/gpt-oss-20b\n"
+    deps:
+    - path: data/preprocessed/WebQuestionsSP/structured_kaping/gpt-oss-20b/structured_kaping
+      hash: md5
+      md5: e286d3e01f5747fd44b9272a8cfbf841.dir
+      size: 685139906
+      nfiles: 1
+    outs:
+    - path: 
+        data/training/new_variants_exp/graph_text_GINE/lookup/WebQuestionsSP/structured_kaping/gpt-oss-20b/structured_kaping
+      hash: md5
+      md5: 1cfaf7bf61fb96c55ede9b21e80e97e8.dir
+      size: 89096485
+      nfiles: 22
+  new_variants_exp_topk@1:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=new_variants_exp/graph_text_GraphTransformer_lookup dataset=WebQuestionsSP_topk\n"
+    outs:
+    - path: 
+        data/training/new_variants_exp/graph_text_GraphTransformer/lookup/WebQuestionsSP_topk/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: f40ece776343519f9f0b982e4a7a6438.dir
+      size: 91138092
+      nfiles: 22
+  baseline_llm_gpt_5_mini_gretriever@PUGG:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=PUGG processed_dataset=qa_answers
+      llm=api/gpt-5-mini qa_method=gretriever prompt=baseline_llm/graph\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/PUGG/gretriever/llama2_7b_chat/gat_frozen_pt/graph/gpt-5-mini
+      hash: md5
+      md5: 486227f50e44001d559a25aaad35cbd3.dir
+      size: 35571
+      nfiles: 10
+  new_variants_exp_gpt_oss@8:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=new_variants_exp/graph_text_GINE_lookup dataset=ComplexWebQuestions
+      llm=api/gpt-oss-20b\n"
+    deps:
+    - path: 
+        data/preprocessed/ComplexWebQuestions/structured_kaping/gpt-oss-20b/structured_kaping
+      hash: md5
+      md5: 7b38dae4c813aff5a1c6e38f38d7bbf8.dir
+      size: 5145537871
+      nfiles: 1
+    outs:
+    - path: 
+        data/training/new_variants_exp/graph_text_GINE/lookup/ComplexWebQuestions/structured_kaping/gpt-oss-20b/structured_kaping
+      hash: md5
+      md5: 1a17001cfaf68691507fcbe9a3a1bf41.dir
+      size: 89090694
+      nfiles: 22
+  new_variants_exp_gemma_4_e4b_it@8:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=new_variants_exp/graph_text_GINE_lookup dataset=ComplexWebQuestions
+      llm=api/gemma-4-e4b-it\n"
+    deps:
+    - path: 
+        data/preprocessed/ComplexWebQuestions/structured_kaping/gemma-4-e4b-it/structured_kaping
+      hash: md5
+      md5: 0bb6fbcd30d728d07206be797ce385f6.dir
+      size: 5157000591
+      nfiles: 1
+    outs:
+    - path: 
+        data/training/new_variants_exp/graph_text_GINE/lookup/ComplexWebQuestions/structured_kaping/gemma-4-e4b-it/structured_kaping
+      hash: md5
+      md5: 50ebc0c25e3652d2f6a959847a8857a5.dir
+      size: 89082790
+      nfiles: 22
+  new_variants_exp_topk@7:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=new_variants_exp/graph_text_GINE_lookup dataset=WebQuestionsSP_topk\n"
+    outs:
+    - path: 
+        data/training/new_variants_exp/graph_text_GINE/lookup/WebQuestionsSP_topk/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 81377b6700a70a9430f26e8a24985efe.dir
+      size: 89151711
+      nfiles: 22
+  baseline_llm_llama_scout_gretriever@WebQuestionsSP:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=WebQuestionsSP processed_dataset=qa_answers
+      llm=api/Llama-4-Scout-17B-16E-Instruct qa_method=gretriever prompt=baseline_llm/graph\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/WebQuestionsSP/gretriever/llama2_7b_chat/gat_frozen_pt/graph/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: 52e7667908a9b17c5dfb7de6dc09bb17.dir
+      size: 46787
+      nfiles: 10
+  predict_qa_topk@1:
+    cmd: "PYTHONPATH=. python scripts/predict_qa.py dataset=ComplexWebQuestions_topk
+      llm=api/Llama-4-Scout-17B-16E-Instruct qa_method=structured_kaping\n"
+    outs:
+    - path: 
+        data/predictions/qa_answers/ComplexWebQuestions_topk/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: d0ad8903bdc336361fb31f5150538a92.dir
+      size: 25376425
+      nfiles: 10
+  new_variants_exp_topk@6:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=new_variants_exp/graph_text_GINE_lookup dataset=PUGG_topk\n"
+    outs:
+    - path: 
+        data/training/new_variants_exp/graph_text_GINE/lookup/PUGG_topk/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: d7db44e2998511cbaa48e5aa73e20640.dir
+      size: 89070853
+      nfiles: 22
+  new_variants_exp_gemma_4_e4b_it@6:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=new_variants_exp/graph_text_GINE_lookup dataset=PUGG llm=api/gemma-4-e4b-it\n"
+    deps:
+    - path: data/preprocessed/PUGG/structured_kaping/gemma-4-e4b-it/structured_kaping
+      hash: md5
+      md5: b3aed5b70bbf672d06c179c064284361.dir
+      size: 4586466410
+      nfiles: 1
+    outs:
+    - path: 
+        data/training/new_variants_exp/graph_text_GINE/lookup/PUGG/structured_kaping/gemma-4-e4b-it/structured_kaping
+      hash: md5
+      md5: ea35d21bd1c89ca4d140d8e60160ca07.dir
+      size: 89038111
+      nfiles: 22
+  baseline_llm_llama_scout_gretriever@ComplexWebQuestions:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=ComplexWebQuestions
+      processed_dataset=qa_answers llm=api/Llama-4-Scout-17B-16E-Instruct qa_method=gretriever
+      prompt=baseline_llm/graph\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/ComplexWebQuestions/gretriever/llama2_7b_chat/gat_frozen_pt/graph/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: 8175e72c631eedcfd61b3433cc93606c.dir
+      size: 176643
+      nfiles: 10
+  text_encoder_exp_gretriever@1:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_text_encoder.py
+      --multirun +sweep=text_encoder_exp/roberta_large dataset=ComplexWebQuestions
+      qa_method=gretriever\n"
+    deps:
+    - path: data/preprocessed/ComplexWebQuestions/gretriever/llama2_7b_chat/gat_frozen_pt
+      hash: md5
+      md5: abfea2c128b60733b55257febc70fb8e.dir
+      size: 5137732623
+      nfiles: 1
+    - path: llm_kg/models/text_encoder
+      hash: md5
+      md5: 0cf76f27ab04cab34cc1fe3d7e3ddd68.dir
+      size: 23548
+      nfiles: 6
+    - path: scripts/method/train_text_encoder.py
+      hash: md5
+      md5: ece010ee0c46a41b9a5f8b713d835743
+      size: 6503
+    outs:
+    - path: 
+        data/training_text_encoder/roberta_large/ComplexWebQuestions/gretriever/llama2_7b_chat/gat_frozen_pt
+      hash: md5
+      md5: 5e5572b4d3d192d048ed270ced359598.dir
+      size: 12794690516
+      nfiles: 22
+  baseline_llm_llama_scout_gretriever@PUGG:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=PUGG processed_dataset=qa_answers
+      llm=api/Llama-4-Scout-17B-16E-Instruct qa_method=gretriever prompt=baseline_llm/graph\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/PUGG/gretriever/llama2_7b_chat/gat_frozen_pt/graph/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: 13a91e33e1f64676a4843f90f11b0d27.dir
+      size: 35571
+      nfiles: 10
+  preprocess_gnn_topk@ComplexWebQuestions_topk:
+    cmd: "PYTHONPATH=. python scripts/method/preprocess_gnn.py dataset=ComplexWebQuestions_topk\n"
+    outs:
+    - path: 
+        data/preprocessed/ComplexWebQuestions_topk/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 777a0bf59fbb8ca6f481dec2290bb233.dir
+      size: 23786985575
+      nfiles: 1
+  baseline_llm_gpt_5_mini_topk@0:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=WebQuestionsSP_topk
+      processed_dataset=qa_answers llm=api/gpt-5-mini qa_method=structured_kaping
+      qa_method.llm_name=Llama-4-Scout-17B-16E-Instruct prompt=baseline_llm/graph_reasoning_triples\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/WebQuestionsSP_topk/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph_reasoning_triples/gpt-5-mini
+      hash: md5
+      md5: 1d5111680eb9d8349ea74ee61f4871ff.dir
+      size: 71099
+      nfiles: 10
+  text_encoder_exp_topk@2:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_text_encoder.py
+      --multirun +sweep=text_encoder_exp/polish_roberta_large dataset=PUGG_topk\n"
+    deps:
+    - path: 
+        data/preprocessed/PUGG_topk/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: a5723d2e35719c6594957cd8f07209a9.dir
+      size: 3814095130
+      nfiles: 1
+    - path: llm_kg/models/text_encoder
+      hash: md5
+      md5: 0cf76f27ab04cab34cc1fe3d7e3ddd68.dir
+      size: 23548
+      nfiles: 6
+    - path: scripts/method/train_text_encoder.py
+      hash: md5
+      md5: ece010ee0c46a41b9a5f8b713d835743
+      size: 6503
+    outs:
+    - path: 
+        data/training_text_encoder/polish_roberta_large/PUGG_topk/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 67f9b17078bd682c8c9332e4d9f258e5.dir
+      size: 15660304806
+      nfiles: 22
+  baseline_llm_gpt_5_mini_topk@1:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=ComplexWebQuestions_topk
+      processed_dataset=qa_answers llm=api/gpt-5-mini qa_method=structured_kaping
+      qa_method.llm_name=Llama-4-Scout-17B-16E-Instruct prompt=baseline_llm/graph_reasoning_triples\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/ComplexWebQuestions_topk/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph_reasoning_triples/gpt-5-mini
+      hash: md5
+      md5: eae6ebfe04a5d4e33e23e0cc341cc1cf.dir
+      size: 201187
+      nfiles: 10
+  baseline_llm_gpt_5_mini_topk@2:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=PUGG_topk processed_dataset=qa_answers
+      llm=api/gpt-5-mini qa_method=structured_kaping qa_method.llm_name=Llama-4-Scout-17B-16E-Instruct
+      prompt=baseline_llm/graph_reasoning_triples\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/PUGG_topk/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph_reasoning_triples/gpt-5-mini
+      hash: md5
+      md5: c0c8226173b127f7593ccde5ee733a74.dir
+      size: 44235
+      nfiles: 10
+  baseline_llm_gpt_5_mini_topk@3:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=WebQuestionsSP_topk
+      processed_dataset=qa_answers llm=api/gpt-5-mini qa_method=structured_kaping
+      qa_method.llm_name=Llama-4-Scout-17B-16E-Instruct prompt=baseline_llm/graph\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/WebQuestionsSP_topk/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph/gpt-5-mini
+      hash: md5
+      md5: 991c8e75624e90f005f579513d3e23e0.dir
+      size: 71099
+      nfiles: 10
+  text_encoder_exp_topk@0:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_text_encoder.py
+      --multirun +sweep=text_encoder_exp/roberta_large dataset=WebQuestionsSP_topk\n"
+    deps:
+    - path: 
+        data/preprocessed/WebQuestionsSP_topk/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: e8c0fb46207083e021b506bc30f00b5c.dir
+      size: 3349683138
+      nfiles: 1
+    - path: llm_kg/models/text_encoder
+      hash: md5
+      md5: 0cf76f27ab04cab34cc1fe3d7e3ddd68.dir
+      size: 23548
+      nfiles: 6
+    - path: scripts/method/train_text_encoder.py
+      hash: md5
+      md5: ece010ee0c46a41b9a5f8b713d835743
+      size: 6503
+    outs:
+    - path: 
+        data/training_text_encoder/roberta_large/WebQuestionsSP_topk/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 5407a0c877e51111df3062ca068af7a6.dir
+      size: 12794687692
+      nfiles: 22
+  baseline_llm_gpt_5_mini_topk@4:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=ComplexWebQuestions_topk
+      processed_dataset=qa_answers llm=api/gpt-5-mini qa_method=structured_kaping
+      qa_method.llm_name=Llama-4-Scout-17B-16E-Instruct prompt=baseline_llm/graph\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/ComplexWebQuestions_topk/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph/gpt-5-mini
+      hash: md5
+      md5: 26aef52f5f08d991584a159ab2bce54b.dir
+      size: 201187
+      nfiles: 10
+  baseline_llm_gpt_5_mini_topk@5:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=PUGG_topk processed_dataset=qa_answers
+      llm=api/gpt-5-mini qa_method=structured_kaping qa_method.llm_name=Llama-4-Scout-17B-16E-Instruct
+      prompt=baseline_llm/graph\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/PUGG_topk/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph/gpt-5-mini
+      hash: md5
+      md5: 8ce77a4ffdceade892390d32dc8fd782.dir
+      size: 44235
+      nfiles: 10
+  new_variants_exp_topk@8:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=new_variants_exp/graph_text_GINE_lookup dataset=ComplexWebQuestions_topk\n"
+    outs:
+    - path: 
+        data/training/new_variants_exp/graph_text_GINE/lookup/ComplexWebQuestions_topk/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: b42096e889cb3e3725322eacea8863b6.dir
+      size: 89220393
+      nfiles: 22
+  new_variants_exp_topk@5:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=new_variants_exp/graph_text_GAT_lookup dataset=ComplexWebQuestions_topk\n"
+    outs:
+    - path: 
+        data/training/new_variants_exp/graph_text_GAT/lookup/ComplexWebQuestions_topk/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 685377c73a564e32e6319c2cb47686b4.dir
+      size: 54660508
+      nfiles: 22
+  new_variants_exp_topk@2:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_gnn.py
+      --multirun +sweep=new_variants_exp/graph_text_GraphTransformer_lookup dataset=ComplexWebQuestions_topk\n"
+    outs:
+    - path: 
+        data/training/new_variants_exp/graph_text_GraphTransformer/lookup/ComplexWebQuestions_topk/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 893b4ffceac96d4b5196c84a5b42e31e.dir
+      size: 91206562
+      nfiles: 22
+  text_encoder_exp_topk@1:
+    cmd: "TOKENIZERS_PARALLELISM=false PYTHONPATH=. python scripts/method/train_text_encoder.py
+      --multirun +sweep=text_encoder_exp/roberta_large dataset=ComplexWebQuestions_topk\n"
+    deps:
+    - path: 
+        data/preprocessed/ComplexWebQuestions_topk/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 777a0bf59fbb8ca6f481dec2290bb233.dir
+      size: 23786985575
+      nfiles: 1
+    - path: llm_kg/models/text_encoder
+      hash: md5
+      md5: 0cf76f27ab04cab34cc1fe3d7e3ddd68.dir
+      size: 23548
+      nfiles: 6
+    - path: scripts/method/train_text_encoder.py
+      hash: md5
+      md5: ece010ee0c46a41b9a5f8b713d835743
+      size: 6503
+    outs:
+    - path: 
+        data/training_text_encoder/roberta_large/ComplexWebQuestions_topk/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping
+      hash: md5
+      md5: 019a933a4cbc63acd520d95f31f16c6c.dir
+      size: 12794777643
+      nfiles: 22
+  baseline_llm_llama_scout_topk@0:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=WebQuestionsSP_topk
+      processed_dataset=qa_answers llm=api/Llama-4-Scout-17B-16E-Instruct qa_method=structured_kaping
+      qa_method.llm_name=Llama-4-Scout-17B-16E-Instruct prompt=baseline_llm/graph\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/WebQuestionsSP_topk/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: 581b098c7c649d5d3b0d99ab7a62591a.dir
+      size: 71099
+      nfiles: 10
+  baseline_llm_llama_scout_topk@1:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=WebQuestionsSP_topk
+      processed_dataset=qa_answers llm=api/Llama-4-Scout-17B-16E-Instruct qa_method=structured_kaping
+      qa_method.llm_name=Llama-4-Scout-17B-16E-Instruct prompt=baseline_llm/graph_reasoning_triples\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/WebQuestionsSP_topk/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph_reasoning_triples/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: 96c56716f79484dbb7210dd3ec2ee386.dir
+      size: 71099
+      nfiles: 10
+  baseline_llm_llama_scout_topk@2:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=ComplexWebQuestions_topk
+      processed_dataset=qa_answers llm=api/Llama-4-Scout-17B-16E-Instruct qa_method=structured_kaping
+      qa_method.llm_name=Llama-4-Scout-17B-16E-Instruct prompt=baseline_llm/graph\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/ComplexWebQuestions_topk/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: fd38d0c43ae4f5f7e0737f3306f94e66.dir
+      size: 201187
+      nfiles: 10
+  baseline_llm_llama_scout_topk@3:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=ComplexWebQuestions_topk
+      processed_dataset=qa_answers llm=api/Llama-4-Scout-17B-16E-Instruct qa_method=structured_kaping
+      qa_method.llm_name=Llama-4-Scout-17B-16E-Instruct prompt=baseline_llm/graph_reasoning_triples\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/ComplexWebQuestions_topk/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph_reasoning_triples/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: 8bd36a9aec1d693abf258e7687ddfb32.dir
+      size: 201187
+      nfiles: 10
+  baseline_llm_llama_scout_topk@4:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=PUGG_topk processed_dataset=qa_answers
+      llm=api/Llama-4-Scout-17B-16E-Instruct qa_method=structured_kaping qa_method.llm_name=Llama-4-Scout-17B-16E-Instruct
+      prompt=baseline_llm/graph\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/PUGG_topk/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: 207ff8eb64197758df9e588f622b17b2.dir
+      size: 44235
+      nfiles: 10
+  baseline_llm_llama_scout_topk@5:
+    cmd: "PYTHONPATH=. python scripts/baselines/llm.py dataset=PUGG_topk processed_dataset=qa_answers
+      llm=api/Llama-4-Scout-17B-16E-Instruct qa_method=structured_kaping qa_method.llm_name=Llama-4-Scout-17B-16E-Instruct
+      prompt=baseline_llm/graph_reasoning_triples\n"
+    outs:
+    - path: 
+        data/predictions/baselines/llm/PUGG_topk/structured_kaping/Llama-4-Scout-17B-16E-Instruct/structured_kaping/graph_reasoning_triples/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: ff8e91f686887085376a16fed15c45c8.dir
+      size: 44235
+      nfiles: 10
+  selfcheck_responses_topk@WebQuestionsSP_topk:
+    cmd: "PYTHONPATH=. python scripts/generate_selfcheck_responses.py llm=api/Llama-4-Scout-17B-16E-Instruct
+      dataset=WebQuestionsSP_topk\n"
+    outs:
+    - path: 
+        data/predictions/baselines/selfcheck/WebQuestionsSP_topk/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: ea4365b858f4f73543eed1e1c1256a4f.dir
+      size: 14281752
+      nfiles: 10
+  selfcheck_responses_topk@ComplexWebQuestions_topk:
+    cmd: "PYTHONPATH=. python scripts/generate_selfcheck_responses.py llm=api/Llama-4-Scout-17B-16E-Instruct
+      dataset=ComplexWebQuestions_topk\n"
+    outs:
+    - path: 
+        data/predictions/baselines/selfcheck/ComplexWebQuestions_topk/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: 9c458361c02979a65050e35d84fe297b.dir
+      size: 30935785
+      nfiles: 7
+  selfcheck_responses_topk@PUGG_topk:
+    cmd: "PYTHONPATH=. python scripts/generate_selfcheck_responses.py llm=api/Llama-4-Scout-17B-16E-Instruct
+      dataset=PUGG_topk\n"
+    outs:
+    - path: data/predictions/baselines/selfcheck/PUGG_topk/Llama-4-Scout-17B-16E-Instruct
+      hash: md5
+      md5: 9ddae25ad41da6924926e2c36c4b55a7.dir
+      size: 8187241
+      nfiles: 7

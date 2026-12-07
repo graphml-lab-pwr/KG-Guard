@@ -1,0 +1,9 @@
+name: gpt-5.4-nano
+env_base_url: SELFHOSTED_API_URL
+full_name: openai/gpt-5.4-nano
+id: gpt-5.4-nano
+temperature: 1.0
+num_proc: 10
+env_key: SELFHOSTED_API_KEY
+max_tokens: null
+max_input_tokens: 50000

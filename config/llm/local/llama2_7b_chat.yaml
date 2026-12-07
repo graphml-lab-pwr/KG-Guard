@@ -1,0 +1,3 @@
+name: Llama-2-7b-chat
+full_name: meta-llama/Llama-2-7b-chat-hf
+n_gpus: 1

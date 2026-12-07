@@ -1,0 +1,36 @@
+defaults:
+  - llm: api/Llama-4-Scout-17B-16E-Instruct
+  - dataset: ???
+  - processed_dataset: qa_answers
+  - qa_method: structured_kaping
+  - model: ???
+  - _self_
+
+preprocessed_dir: data/preprocessed/${dataset.name}/${qa_method.name}/${qa_method.output_subdir}
+output_dir: data/training/${model.name}/${dataset.name}/${qa_method.name}/${qa_method.output_subdir}
+
+# Training configuration
+training:
+  max_epochs: 25
+  batch_size: 32
+  learning_rate: 0.001
+  weight_decay: 1e-4
+  num_workers: 3
+  log_every_n_steps: 10
+  seed: null
+  early_stopping_patience: null
+  min_val_size: 500
+  val_sampling_seed: 17
+
+# WandB configuration
+wandb:
+  project: llm-kbqa-hallucinations-long
+  name: null  # Auto-generated if null
+  tags:
+    - gnn
+    - ${model.name}
+    - ${dataset.name}
+
+hydra:
+  run:
+    dir: data/training/${model.name}/${dataset.name}/${qa_method.name}/${qa_method.output_subdir}

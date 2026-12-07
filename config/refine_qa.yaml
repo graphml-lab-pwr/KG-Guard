@@ -1,0 +1,13 @@
+defaults:
+  - llm: ???
+  - dataset: ???
+  - qa_method: structured_kaping
+  - processed_dataset: qa_answers
+  - detector: gnn
+  - _self_
+
+preprocessed_dir: data/preprocessed/${dataset.name}/${qa_method.name}/${qa_method.output_subdir}
+output_dir: data/predictions/refined_qa/${dataset.name}/${qa_method.name}${detector.output_infix}/${qa_method.output_subdir}
+
+refinement:
+  max_iterations: 5

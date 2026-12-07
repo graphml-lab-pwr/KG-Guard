@@ -1,0 +1,13 @@
+name: PUGG
+path: data/datasets/PUGG
+type: pytorch_geometric
+num_features: 1024
+
+evaluation_splits: ['val', 'test']
+test_split_name: 'test'
+hyperparam_tuning_split: 'val'
+hfhub_dataset: graphml-lab-pwr/PUGG-PyG
+
+question_model:
+  path: sdadas/mmlw-retrieval-roberta-large
+  query_prefix: "zapytanie: "

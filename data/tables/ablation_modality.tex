@@ -1,0 +1,15 @@
+\begin{table}
+\caption{Modality ablation study (test F1 macro, \%). $\Delta$ = difference vs \textit{full} (graph + text) in pp.}
+\label{tab:ablation_modality}
+\begin{tabular}{llllllll}
+\toprule
+ & WQSP & $\Delta$WQSP & CWQ & $\Delta$CWQ & PUGG & $\Delta$PUGG & $\Delta$avg \\
+Variant &  &  &  &  &  &  &  \\
+\midrule
+full & \textbf{82.1 ± 0.4} & +0.0 & \textbf{87.6 ± 0.5} & +0.0 & \textbf{83.7 ± 0.6} & +0.0 & +0.0 \\
+graph only & 80.6 ± 0.6 & -1.5 & 86.3 ± 0.1 & -1.3 & 83.1 ± 0.6 & -0.6 & -1.1 \\
+question only & 70.8 ± 2.3 & -11.4 & 83.0 ± 0.5 & -4.6 & 81.7 ± 0.3 & -2.0 & -6.0 \\
+question reasoning & 70.6 ± 2.0 & -11.5 & 83.3 ± 0.6 & -4.3 & 81.2 ± 0.3 & -2.5 & -6.1 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,42 @@
+defaults:
+  - llm: api/Llama-4-Scout-17B-16E-Instruct
+  - dataset: ???
+  - processed_dataset: qa_answers
+  - qa_method: structured_kaping
+  - model: ???
+  - _self_
+
+preprocessed_dir: data/preprocessed/${dataset.name}/${qa_method.name}/${qa_method.output_subdir}
+output_dir: data/training_text_encoder/${model.name}/${dataset.name}/${qa_method.name}/${qa_method.output_subdir}
+
+# Training configuration
+training:
+  max_epochs: 10
+  batch_size: 8
+  learning_rate: 2e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.06
+  use_pos_weight: false
+  num_workers: 3
+  log_every_n_steps: 10
+  seed: null
+  early_stopping_patience: 3
+  accumulate_grad_batches: 4
+  precision: bf16-mixed
+  # Smoke-test knobs, forwarded straight to the Lightning Trainer.
+  limit_train_batches: null
+  limit_val_batches: null
+  limit_test_batches: null
+
+# WandB configuration
+wandb:
+  project: llm-kbqa-hallucinations-long
+  name: null  # Auto-generated if null
+  tags:
+    - text_encoder
+    - ${model.name}
+    - ${dataset.name}
+
+hydra:
+  run:
+    dir: data/training_text_encoder/${model.name}/${dataset.name}/${qa_method.name}/${qa_method.output_subdir}

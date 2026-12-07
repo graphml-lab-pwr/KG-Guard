@@ -1,0 +1,27 @@
+type: graph_text
+name: ${.type}_${.graph_model.name}
+
+graph_model:
+  name: GraphTransformer
+  hidden_channels: 256
+  out_channels: 256
+  num_layers: 2
+  dropout: 0.5
+  num_heads: 8
+  question_marking_strategy: binary_flag
+  answer_marking_strategy: binary_flag
+  reasoning_triples_marking_strategy: none
+  q_emb_dim: ${..text_model.q_emb_dim}
+  question_node: question_entity_nodes
+  question_node_edge_attr: learnable
+  per_layer_marking: false
+  mark_emb_dim: 20
+
+text_model:
+  type: SentenceTransformer
+  name: all-roberta-large-v1
+  path: 'sentence-transformers/all-roberta-large-v1'
+  q_emb_dim: 1024
+  text_input: question
+  classifier_hidden_dim: 500
+  classifier_dropout: 0.5
